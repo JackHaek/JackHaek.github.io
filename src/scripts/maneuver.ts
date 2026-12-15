@@ -275,6 +275,28 @@ export function mountManeuver(host: HTMLElement, opts: {
   }
 
   let readoutTick = 0;
+  const placed: { e: Entity; x: number; y: number; visible: boolean }[] = [];
+  const LABEL_W = 58, LABEL_H = 17;
+
+  function placeLabels() {
+    // Live first, then virtual, then constructive: lower priority labels step down out of the way.
+    placed.sort((a, b) => order[a.e.kind] - order[b.e.kind]);
+    const boxes: { x: number; y: number }[] = [];
+    for (const p of placed) {
+      let y = p.y;
+      for (let tries = 0; tries < 4; tries++) {
+        const hit = boxes.some((b) => Math.abs(b.x - p.x) < LABEL_W && Math.abs(b.y - y) < LABEL_H);
+        if (!hit) break;
+        y += LABEL_H + 2;
+      }
+      boxes.push({ x: p.x, y });
+      p.e.label.style.transform = `translate(${p.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      p.e.label.style.opacity = p.visible ? '1' : '0';
+    }
+    placed.length = 0;
+  }
+  const order = { live: 0, virtual: 1, constructive: 2 } as const;
+
   function frame(t: number) {
     placeCamera(t);
 
@@ -302,8 +324,7 @@ export function mountManeuver(host: HTMLElement, opts: {
       const v = tmp.clone().project(camera);
       const x = (v.x * 0.5 + 0.5) * width;
       const y = (-v.y * 0.5 + 0.5) * height;
-      e.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      e.label.style.opacity = v.z < 1 && x > -40 && x < width + 40 ? '1' : '0';
+      placed.push({ e, x, y, visible: v.z < 1 && x > -40 && x < width + 40 });
 
       if (e.kind === 'live' && opts.readout && ++readoutTick % 6 === 0) {
         const { t: rt, alt, gs, hdg } = opts.readout;
@@ -316,6 +337,7 @@ export function mountManeuver(host: HTMLElement, opts: {
       }
     }
 
+    placeLabels();
     renderer.render(scene, camera);
   }
 

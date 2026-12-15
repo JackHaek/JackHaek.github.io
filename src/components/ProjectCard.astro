@@ -32,18 +32,13 @@ const statusLabel = { active: 'Active', completed: 'Completed', archived: 'Archi
 
 <article class:list={['card', 'report', `report--${size}`]} data-tilt>
   <div class="card-head report-head">
-    <div><span class="cell-label">Report</span><span class="cell-value">{reportNo('TR', slug)}</span></div>
-    <div><span class="cell-label">Date</span><span class="cell-value">{monthYear(publishDate)}</span></div>
+    <div><span class="cell-label">Report</span><span class="cell-value cell-value--data">{reportNo('TR', slug)}</span></div>
+    <div><span class="cell-label">Date</span><span class="cell-value cell-value--data">{monthYear(publishDate)}</span></div>
     <div class="report-cat"><span class="cell-label">Category</span><span class="cell-value">{category}</span></div>
   </div>
 
   {image && (
-    <div class="report-photo">
-      <svg class="binder-clip" viewBox="0 0 40 26" aria-hidden="true">
-        <path d="M4 24 L4 10 Q4 4 10 4 L30 4 Q36 4 36 10 L36 24 Z" fill="#2a2d28"/>
-        <path d="M11 8 L11 1.5 Q11 0.5 12 0.5 L28 0.5 Q29 0.5 29 1.5 L29 8" fill="none" stroke="#9da19b" stroke-width="1.6"/>
-        <rect x="4" y="18" width="32" height="2" fill="#4a4e47"/>
-      </svg>
+    <div class="report-photo"><div class="photo-crop">
       <Image
         src={image}
         alt={imageAlt ?? ''}
@@ -52,7 +47,7 @@ const statusLabel = { active: 'Active', completed: 'Completed', archived: 'Archi
         class="report-img"
         transition:name={`${slug}-img`}
       />
-    </div>
+    </div></div>
   )}
 
   <div class="report-body">
@@ -110,27 +105,24 @@ const statusLabel = { active: 'Active', completed: 'Completed', archived: 'Archi
 
   .report--lg .report-photo { transform: rotate(0.5deg); }
 
-  .binder-clip {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    width: 40px;
-    height: 26px;
-    translate: -50% 0;
-    z-index: 1;
-  }
-
   .report-img {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
-  /* The lead card grows its photo to match the stack beside it */
-  .report--lg .report-photo { flex: 1 1 auto; display: flex; min-height: 280px; }
-  .report--lg .report-img { aspect-ratio: auto; height: 100%; min-height: 100%; object-position: center 30%; }
-  .report--lg .report-body { flex: none; }
-  .report--lg .report-go { margin-top: 0; }
+  /* Lead report: photo and text side by side across the full row */
+  @media (min-width: 861px) {
+    .report--lg {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .report--lg .report-head { grid-column: 1 / -1; }
+    .report--lg .report-photo { margin: var(--s-5) 0 var(--s-5) var(--s-5); align-self: start; }
+    .report--lg .report-img { aspect-ratio: 4 / 3; }
+    .report--lg .report-body { padding: var(--s-5) var(--s-5) var(--s-5) var(--s-6); }
+  }
 
   .report-body {
     display: flex;
@@ -175,11 +167,6 @@ const statusLabel = { active: 'Active', completed: 'Completed', archived: 'Archi
 
   .report-go { margin-top: auto; padding-top: var(--s-2); }
   .report:hover .report-go svg { transform: translateX(4px); }
-
-  @media (max-width: 860px) {
-    .report--lg .report-photo { display: block; min-height: 0; flex: none; }
-    .report--lg .report-img { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .report { transform: none !important; }

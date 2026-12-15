@@ -24,7 +24,6 @@ const years = [
   { label: 'C++', value: 3 },
   { label: 'Data / ML', value: 2 },
 ];
-const maxYears = Math.max(...years.map((y) => y.value));
 ---
 
 <Layout title="About | Jack Haek" description="Modeling and Simulation Engineer working on Live-Virtual-Constructive environments for aerospace and autonomous systems programs.">
@@ -42,9 +41,6 @@ const maxYears = Math.max(...years.map((y) => y.value));
 
       <div class="crew-body">
         <figure class="id-photo">
-          <svg class="paper-clip" viewBox="0 0 24 64" aria-hidden="true">
-            <path d="M8 60 V12 a6 6 0 0 1 12 0 V50 a4 4 0 0 1 -8 0 V18" fill="none" stroke="#8f948e" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
           <Image
             src={professionalPhoto}
             alt="Portrait of Jack Haek"
@@ -136,15 +132,9 @@ const maxYears = Math.max(...years.map((y) => y.value));
 
         <article class="card rating" data-reveal data-reveal-delay="160">
           <h3 class="card-rule-head">Years logged</h3>
-          <dl class="hours">
+          <dl class="kv kv--years">
             {years.map((y) => (
-              <div>
-                <dt>{y.label}</dt>
-                <dd>
-                  <span class="hours-bar" style={`--w:${(y.value / maxYears) * 100}%`} aria-hidden="true"></span>
-                  <span class="hours-n">{y.value} yrs</span>
-                </dd>
-              </div>
+              <div><dt>{y.label}</dt><dd><span class="yrs-n">{y.value}</span> yrs</dd></div>
             ))}
           </dl>
         </article>
@@ -196,15 +186,6 @@ const maxYears = Math.max(...years.map((y) => y.value));
   }
 
   .id-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
-
-  .paper-clip {
-    position: absolute;
-    top: -22px;
-    right: 28px;
-    width: 22px;
-    height: 60px;
-    z-index: 1;
-  }
 
   .crew-name {
     font-size: var(--fs-display);
@@ -296,9 +277,9 @@ const maxYears = Math.max(...years.map((y) => y.value));
     transform: translate(2px, -3px);
   }
 
-  .kv, .hours { display: grid; }
+  .kv { display: grid; }
 
-  .kv div, .hours div {
+  .kv div {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
@@ -307,24 +288,13 @@ const maxYears = Math.max(...years.map((y) => y.value));
     border-bottom: 1px solid var(--rule-soft);
   }
 
-  .kv div:last-child, .hours div:last-child { border-bottom: none; }
+  .kv div:last-child { border-bottom: none; }
 
-  .kv dt, .hours dt { font-weight: 650; color: var(--ink); }
+  .kv dt { font-weight: 650; color: var(--ink); }
   .kv dd { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink-2); }
 
-  .hours div { grid-template-columns: 1fr; gap: 6px; }
-
-  .hours dd { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-3); }
-
-  .hours-bar {
-    height: 8px;
-    border: 1px solid var(--rule);
-    background:
-      linear-gradient(var(--ink), var(--ink)) left / var(--w) 100% no-repeat,
-      repeating-linear-gradient(-45deg, transparent 0 3px, var(--rule-soft) 3px 4px);
-  }
-
-  .hours-n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink); min-width: 5ch; text-align: right; }
+  .kv--years dd { font-family: var(--font-sans); font-size: var(--fs-small); color: var(--ink-2); }
+  .yrs-n { font-family: var(--font-mono); font-size: 1.35rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 
   .quals { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 

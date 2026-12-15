@@ -7,7 +7,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { displayTitle } from '@/lib/format';
 
-interface Cell { label: string; value: string; href?: string }
+interface Cell { label: string; value: string; href?: string; data?: boolean }
 
 interface Props {
   slug: string;
@@ -38,7 +38,7 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
       {cells.map((c) => (
         <div>
           <span class="cell-label">{c.label}</span>
-          <span class="cell-value">
+          <span class:list={['cell-value', c.data && 'cell-value--data']}>
             {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.value}</a> : c.value}
           </span>
         </div>
@@ -57,7 +57,7 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
     </header>
 
     {image && (
-      <div class="doc-photo">
+      <div class="doc-photo"><div class="photo-crop">
         <Image
           src={image}
           alt={imageAlt ?? ''}
@@ -67,7 +67,7 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
           class="doc-img"
           transition:name={`${slug}-img`}
         />
-      </div>
+      </div></div>
     )}
 
     <div class="prose doc-body">
@@ -123,7 +123,8 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
   .back-link svg { width: 16px; height: 16px; transition: transform var(--t-base) var(--ease-out); }
   .back-link:hover svg { transform: translateX(-4px); }
 
-  .doc { max-width: 1120px; }
+  .doc { max-width: 900px; margin-inline: auto; }
+  .back-link { margin-left: max(0px, calc((100% - 900px) / 2)); }
 
   .doc-head {
     grid-template-columns: repeat(var(--cols), auto);
@@ -149,7 +150,7 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
     text-transform: uppercase;
     color: var(--ink);
     text-wrap: balance;
-    max-width: 18ch;
+    max-width: 20ch;
   }
 
   .doc-stamp { margin-top: var(--s-2); font-size: var(--fs-small); }
@@ -180,7 +181,7 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
     rotate: -0.3deg;
   }
 
-  .doc-img { width: 100%; max-height: 520px; object-fit: cover; }
+  .doc-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
   .doc-body {
     padding: var(--s-7) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-8);

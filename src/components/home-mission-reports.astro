@@ -86,14 +86,13 @@ const featured = all
   /* Three cards dealt onto the kneeboard */
   .deal {
     display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-6) var(--s-6);
     align-items: start;
   }
 
-  .deal-slot:nth-child(1) { grid-row: 1 / span 2; align-self: stretch; rotate: -0.8deg; }
-  .deal-slot:nth-child(2) { rotate: 1.2deg; margin-top: var(--s-5); }
+  .deal-slot:nth-child(1) { grid-column: 1 / -1; rotate: -0.4deg; }
+  .deal-slot:nth-child(2) { rotate: 1deg; }
   .deal-slot:nth-child(3) { rotate: -0.5deg; }
 
   /* Scroll-driven deal: each card slides off the stack into place */
@@ -147,8 +146,7 @@ const featured = all
 
   @media (max-width: 860px) {
     .deal { grid-template-columns: 1fr; }
-    .deal-slot:nth-child(1) { grid-row: auto; align-self: auto; }
-    .deal-slot:nth-child(2) { margin-top: 0; }
+    .deal-slot:nth-child(1) { grid-column: auto; }
     .next-test { grid-template-columns: 1fr auto; padding: 0 var(--s-4) var(--s-3) 0; }
     .next-cell { grid-column: 1 / -1; border-right: none; border-bottom: 1px solid var(--rule); }
     .next-title { padding: 0 0 0 var(--s-4); }

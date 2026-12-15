@@ -29,9 +29,9 @@ const ogImg = image
   : undefined;
 
 const cells = [
-  { label: 'Report', value: reportNo('TR', slug) },
+  { label: 'Report', value: reportNo('TR', slug), data: true },
   { label: 'Category', value: category },
-  { label: 'Filed', value: monthYear(publishDate) },
+  { label: 'Filed', value: monthYear(publishDate), data: true },
   ...(github ? [{ label: 'Source', value: 'GitHub', href: github }] : []),
   ...(demo ? [{ label: 'Demo', value: 'Live demo', href: demo }] : []),
 ];

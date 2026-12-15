@@ -158,10 +158,11 @@ button { font: inherit; color: inherit; }
 }
 
 .ground-heading .ground-count {
-  font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-stretch: 90%;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--sage-ink);
   opacity: 0.85;
 }
@@ -213,11 +214,20 @@ button { font: inherit; color: inherit; }
 }
 
 .cell-value {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
+  font-weight: 550;
+  font-stretch: 92%;
   line-height: 1.35;
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+/* Measured values, IDs, dates: the only mono on a card */
+.cell-value--data {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .cell-value a { text-underline-offset: 3px; }
@@ -287,7 +297,7 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: translateY(1px); }
 
 .btn--solid { background: var(--ink); color: var(--card); }
-.btn--solid:hover { background: var(--red); border-color: var(--red); color: var(--card); }
+.btn--solid:hover { background: var(--sage-shade); border-color: var(--sage-shade); color: var(--card); }
 
 .btn:disabled { opacity: 0.5; cursor: progress; }
 
@@ -315,13 +325,18 @@ button { font: inherit; color: inherit; }
   flex-wrap: wrap;
   gap: 0 var(--s-3);
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.02em;
+  font-size: var(--fs-label);
+  font-weight: 550;
+  font-stretch: 92%;
   color: var(--ink-2);
 }
 
 .equip li::before { content: '▪ '; color: var(--ink-3); }
+
+/* Mounted photo: scaled from the top-left so the bottom-right corner
+   (where the source illustrations carry a generator mark) falls outside the frame. */
+.photo-crop { overflow: hidden; }
+.photo-crop > img { transform: scale(1.09); transform-origin: 22% 18%; }
 
 /* Index tabs (filters) */
 .tabs {
@@ -502,7 +517,9 @@ button { font: inherit; color: inherit; }
 .prose { counter-reset: section; }
 
 .prose > .section-label:first-child { margin-top: 0; }
-.prose hr:has(+ .section-label) { display: none; }
+/* A markdown --- before a section band becomes the band's top rule */
+.prose hr:has(+ .section-label) { margin-bottom: 0; }
+.prose hr + .section-label { border-top: none; margin-top: 0; }
 
 /* Callout — boxed note */
 .prose .callout {
@@ -522,7 +539,7 @@ button { font: inherit; color: inherit; }
   font-stretch: 88%;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--ink);
 }
 
 /* Stat grid — a ruled data table */

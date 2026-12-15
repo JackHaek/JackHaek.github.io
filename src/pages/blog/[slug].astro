@@ -32,10 +32,10 @@ const ogImg = image
   : undefined;
 
 const cells = [
-  { label: 'Note', value: reportNo('FN', slug) },
+  { label: 'Note', value: reportNo('FN', slug), data: true },
   { label: 'Subject', value: filter },
-  { label: 'Logged', value: cardDate(publishDate) },
-  ...(updatedDate ? [{ label: 'Revised', value: cardDate(updatedDate) }] : []),
+  { label: 'Logged', value: cardDate(publishDate), data: true },
+  ...(updatedDate ? [{ label: 'Revised', value: cardDate(updatedDate), data: true }] : []),
 ];
 ---
 

@@ -66,24 +66,18 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     gap: var(--s-4);
     padding: 0 var(--s-4);
     border-radius: 0 0 6px 6px;
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 3px),
-      linear-gradient(180deg, var(--metal-hi) 0%, var(--metal) 55%, var(--metal-lo) 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.7),
-      inset 0 -1px 0 rgba(0,0,0,0.18),
-      0 2px 2px rgba(27,30,20,0.25),
-      0 10px 18px -8px rgba(27,30,20,0.45);
+    background: var(--metal);
+    border-bottom: 1px solid var(--metal-lo);
+    box-shadow: 0 2px 2px rgba(27,30,20,0.2), 0 10px 18px -10px rgba(27,30,20,0.4);
     color: var(--ink);
   }
 
   .rivet {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     flex: none;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f4f5f3 0 25%, #9da19b 60%, #6e726c 100%);
-    box-shadow: 0 1px 1px rgba(0,0,0,0.35);
+    border: 1.5px solid var(--metal-lo);
   }
 
   .clip-brand {

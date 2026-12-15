@@ -15,15 +15,18 @@
       <form id="contact-form" novalidate>
         <div class="form-field">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required />
+          <input type="text" id="name" aria-describedby="name-err" name="name" autocomplete="name" required />
+          <p class="field-error" id="name-err" data-msg="Add your name so I know who is writing."></p>
         </div>
         <div class="form-field">
           <label for="from_email">Email</label>
-          <input type="email" id="from_email" name="from_email" autocomplete="email" required />
+          <input type="email" id="from_email" aria-describedby="from_email-err" name="from_email" autocomplete="email" required />
+          <p class="field-error" id="from_email-err" data-msg="Add an email address I can reply to, like name@example.com."></p>
         </div>
         <div class="form-field">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+          <textarea id="message" aria-describedby="message-err" name="message" rows="5" required></textarea>
+          <p class="field-error" id="message-err" data-msg="Write a message before sending."></p>
         </div>
         <div class="form-footer">
           <p id="form-status" class="form-status" aria-live="polite"></p>
@@ -53,6 +56,26 @@
 
     if (!modal || !closeBtn || !form || !status || !submitBtn) return;
 
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+
+    function check(field: HTMLInputElement | HTMLTextAreaElement) {
+      const err = document.getElementById(`${field.id}-err`);
+      const ok = field.value.trim() !== '' && field.checkValidity();
+      field.setAttribute('aria-invalid', String(!ok));
+      if (err) err.textContent = ok ? '' : (err.dataset.msg ?? '');
+      return ok;
+    }
+
+    function validate() {
+      const results = fields.map(check);
+      const firstBad = fields[results.indexOf(false)];
+      firstBad?.focus();
+      return !firstBad;
+    }
+
+    fields.forEach((f) => f.addEventListener('blur', () => { if (f.getAttribute('aria-invalid')) check(f); }));
+    fields.forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+
     // Bind all trigger elements on the page
     document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(el =>
       el.addEventListener('click', () => modal.showModal())
@@ -73,10 +96,7 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!validate()) return;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
@@ -186,8 +206,16 @@
     box-shadow: 0 1.5px 0 var(--red);
   }
 
-  .form-field input:user-invalid,
-  .form-field textarea:user-invalid { border-bottom-color: var(--red); }
+  .form-field [aria-invalid='true'] { border-bottom-color: var(--red); box-shadow: 0 1.5px 0 var(--red); }
+
+  .field-error {
+    min-height: 0;
+    font-size: var(--fs-small);
+    font-weight: 650;
+    color: #8e1a12;
+  }
+
+  .field-error:empty { display: none; }
 
   .form-footer {
     display: flex;
