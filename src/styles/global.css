@@ -618,7 +618,10 @@ button { font: inherit; color: inherit; }
 
 .prose .timeline-date {
   grid-row: span 2;
-  font-family: var(--font-mono);
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   font-size: var(--fs-micro);
   line-height: 1.6;
   color: var(--ink-3);
