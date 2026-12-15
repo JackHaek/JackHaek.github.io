@@ -1,6 +1,6 @@
-# Kinetic Blueprint — Personal Portfolio
+# Flight Test Card — Personal Portfolio
 
-Jack Haek's personal portfolio site. Built with Astro 6, a custom CSS design system (no Tailwind), and MDX-powered project writeups.
+Jack Haek's personal portfolio site. Built with Astro 6, a hand-written CSS design system (no Tailwind), MDX-powered project writeups, and a three.js maneuver sketch on the home page. The visual world is a pilot's kneeboard stack of flight test cards: see `DESIGN.md`.
 
 ## Commands
 
@@ -42,7 +42,12 @@ src/
 │       └── [slug].astro     # Dynamic blog post page
 ├── components/              # Shared Astro components
 ├── layouts/
-│   └── Layout.astro         # Root layout (View Transitions, scroll reveal, theme)
+│   └── Layout.astro         # Root layout (View Transitions, scroll reveal)
+├── lib/
+│   └── format.ts            # displayTitle(), dates, report numbers
+├── scripts/
+│   ├── maneuver.ts          # three.js maneuver sketch (home hero)
+│   └── tilt.ts              # pointer tilt for [data-tilt] cards
 └── styles/
     └── global.css           # Design system tokens and global utilities
 ```
@@ -84,7 +89,9 @@ demo: "https://..."              # optional
 ---
 ```
 
-> **`filter`** must be exactly one of `Simulation`, `Software`, or `Modeling`. This controls which filter chip shows the project on the projects listing page. The schema enforces this — an invalid value will fail the build.
+> **`title`** may stay in the `UPPER_SNAKE_CASE` style; the UI displays it in plain form (`NEURAL_AUDIO_DECORRELATION` → "Neural Audio Decorrelation") via `displayTitle()` in `src/lib/format.ts`. Add new acronyms to its `ACRONYMS` set.
+
+> **`filter`** must be exactly one of `Simulation`, `Software`, or `Modeling`. This controls which index tab shows the project on the projects listing page. The schema enforces this — an invalid value will fail the build.
 
 ### 3. Write the content
 
@@ -126,7 +133,7 @@ A small uppercase label to introduce a section:
 
 ### Callout
 
-Highlighted aside with a cyan left border — good for constraints, warnings, or status notes:
+Boxed note; the `<strong>` lead word prints in red. Good for constraints, warnings, or status notes:
 
 ```html
 <div class="callout">
@@ -136,7 +143,7 @@ Highlighted aside with a cyan left border — good for constraints, warnings, or
 
 ### Stat grid
 
-A row of KPI cards with a cyan accent border:
+A ruled data table; values set in B612 Mono:
 
 ```html
 <div class="stat-grid">
@@ -165,7 +172,7 @@ Use `<span class="highlight">` or `<span class="dim">` inside to colour specific
 
 ### Development timeline
 
-Vertical timeline with animated glowing dots:
+A flight-log table: date column on the left, title and body on the right:
 
 ```html
 <div class="dev-timeline">
@@ -180,7 +187,7 @@ Vertical timeline with animated glowing dots:
 
 ### Performance bars
 
-Labelled progress bars. The `width` inline style on `perf-fill` is a data value — set it to match your metric:
+Labelled bars (ink fill on a hatched track, drawn in when scrolled into view). The `width` inline style on `perf-fill` is a data value — set it to match your metric:
 
 ```html
 <div class="perf-table">
@@ -197,9 +204,9 @@ Labelled progress bars. The `width` inline style on `perf-fill` is a data value 
 </div>
 ```
 
-### Scan-line image
+### Attached photo (`scan-wrap`)
 
-An image with a moving cyan scan animation and fade overlay:
+An image mounted like a photo attached to the card. The `scan-line` and `scan-overlay` children are kept for compatibility and render nothing:
 
 ```html
 <div class="scan-wrap">
@@ -306,8 +313,8 @@ title: "Job Title"             # required
 company: "Company Name"        # required
 dateRange: "2023 – 2025"       # required — displayed as-is (free text)
 tags: ["Python", "Kubernetes"] # required — rendered as chips on the entry
-badge: "Current"               # optional — shown as a highlighted badge next to the company name
-accent: false                  # optional, default false — adds a cyan left accent border to the entry
+badge: "Current"               # optional — printed as a red stamp next to the company name
+accent: false                  # optional, default false — marks the current role (tinted row in the flight log)
 order: 1                       # required — controls display order (1 = top)
 ---
 ```
@@ -357,42 +364,43 @@ The body of an education entry is not rendered — leave it empty.
 
 ## Design System
 
-All design tokens live in `src/styles/global.css` under `:root`. Use these variables throughout components — never hardcode colors, spacing, or radii.
+All tokens live in `src/styles/global.css` under `:root`; `DESIGN.md` documents the system and the reasoning. Use tokens throughout components; never hardcode colors.
 
 ### Key tokens
 
-| Category      | Token examples                                                                 |
-| :------------ | :----------------------------------------------------------------------------- |
-| Surfaces      | `--surface`, `--surface-container-low`, `--surface-container-high`            |
-| Primary       | `--primary`, `--primary-container`, `--primary-fixed-dim`                     |
-| Text          | `--on-surface`, `--text-secondary`, `--text-muted`                            |
-| Typography    | `--font-display` (Space Grotesk), `--font-body` (Inter)                       |
-| Type scale    | `--display-lg` … `--label-sm` (see global.css for the full scale)             |
-| Spacing       | `--space-1` (0.25rem) … `--space-20` (7rem)                                  |
-| Border radius | `--radius-sm`, `--radius-md` (buttons/chips), `--radius-lg` (cards)          |
-| Motion        | `--ease-kinetic`, `--duration-fast`, `--duration-base`, `--duration-slow`     |
+| Category   | Tokens                                                                 |
+| :--------- | :--------------------------------------------------------------------- |
+| Ground     | `--sage`, `--sage-deep`, `--sage-shade`, `--sage-ink` (text on ground) |
+| Card stock | `--card`, `--card-tint`, `--card-yellow` (the one debrief card)        |
+| Ink        | `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--rule-soft`, `--red` (limits & stamps only) |
+| Typography | `--font-sans` (Archivo, variable width), `--font-mono` (B612 Mono: values, times, IDs only) |
+| Type scale | `--fs-display` … `--fs-micro`                                          |
+| Spacing    | `--s-1` (0.25rem) … `--s-10` (8rem), `--gutter`, `--page-max`          |
+| Depth      | `--shadow-card`, `--shadow-lift` (paper on fabric)                     |
+| Motion     | `--ease-out`, `--ease-in-out`, `--t-fast`, `--t-base`, `--t-slow`      |
 
-### Light mode
+Fonts are self-hosted through `@fontsource` packages; there is no Google Fonts request. The site ships a single (light, card-on-sage) theme.
 
-The site ships with a dark default and a `[data-theme="light"]` override block in `global.css`. The theme toggle in the header sets `localStorage('theme')` and flips `document.documentElement.dataset.theme`. `Layout.astro` reads this value on page load (before paint) to prevent flash.
+### Global classes
 
-### Global utility classes
-
-| Class           | Description                                            |
-| :-------------- | :----------------------------------------------------- |
-| `.btn-primary`  | Gradient CTA button                                    |
-| `.btn-secondary`| Transparent button with border                         |
-| `.btn-ghost`    | Transparent button, subtle outline, used for secondary actions |
-| `.chip`         | Uppercase label chip (tags, metadata)                  |
-| `.display-lg/md`| Display heading helpers                                |
-| `.label-lg/md/sm` | Uppercase label helpers                              |
-| `.body-lg/md`   | Body text helpers                                      |
+| Class              | Description                                                      |
+| :----------------- | :--------------------------------------------------------------- |
+| `.page`            | Centered page frame with gutters                                 |
+| `.card`, `.card--yellow` | Card stock with paper shadow                               |
+| `.card-head` + `.cell-label` / `.cell-value` | Printed header block of labelled cells |
+| `.card-rule-head`  | Ruled section heading inside a card                              |
+| `.ground-heading`  | Heading printed directly on the sage ground                      |
+| `.stamp`, `.stamp--ink` | Rubber-stamp status label (red / grey)                      |
+| `.btn`, `.btn--solid` | Buttons                                                       |
+| `.tab`             | Index tab (filters)                                              |
+| `.equip`           | Tag list ("equipment")                                           |
+| `.prose`           | MDX writeup styles, including every HTML layout block above      |
 
 ---
 
 ## Scroll Reveal
 
-Elements animate in (fade + translate up) as they enter the viewport. Add `data-reveal` to any element to opt in:
+Elements animate in (fade + translate up) as they enter the viewport. Content stays visible without JavaScript and under `prefers-reduced-motion`. Add `data-reveal` to any element to opt in:
 
 ```html
 <div data-reveal>Fades in when scrolled into view.</div>
@@ -428,7 +436,9 @@ The EmailJS credentials (`SERVICE_ID`, `TEMPLATE_ID`, `PUBLIC_KEY`) are set dire
 
 ## View Transitions
 
-Page navigation uses Astro's `ClientRouter` (View Transitions API). Project and blog listing cards share a `transition:name` with their corresponding detail page headers, enabling a morph animation between the two.
+Page navigation uses Astro's `ClientRouter` (View Transitions API). Report cards and field-note rows share a `transition:name` (`<slug>-title`, `<slug>-img`) with their detail page, so the title and photo morph between the two. The header clip uses `transition:persist`.
+
+The home page's maneuver sketch (`src/scripts/maneuver.ts`) is loaded with a dynamic `import()` so three.js only ships on `/`. It pauses when off-screen or in a background tab, renders one still frame under reduced motion, and is disposed on `astro:before-swap`.
 
 **Writing scripts that work with View Transitions:**
 

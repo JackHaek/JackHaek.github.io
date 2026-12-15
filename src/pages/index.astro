@@ -1,18 +1,20 @@
 ---
-import HeaderComponent from '@/components/header.astro'
-import HeroComponent from '@/components/home-hero.astro'
-import LogoScrollComponent from '@/components/home-logo-scroll.astro'
-import MissionReportsComponent from '@/components/home-mission-reports.astro'
-import CoreStackComponent from '@/components/home-core-stack.astro'
 import Layout from '@/layouts/Layout.astro';
+import HeaderComponent from '@/components/header.astro';
+import HeroComponent from '@/components/home-hero.astro';
+import ReportsComponent from '@/components/home-mission-reports.astro';
+import EquipmentComponent from '@/components/home-core-stack.astro';
+import DebriefComponent from '@/components/home-debrief.astro';
 import FooterComponent from '@/components/footer.astro';
 ---
 
-<Layout title="Home | Jack Haek">
-  <HeaderComponent/>
-  <HeroComponent/>
-  <LogoScrollComponent/>
-  <MissionReportsComponent/>
-  <CoreStackComponent/>
+<Layout title="Jack Haek — Modeling & Simulation Engineer" description="Jack Haek, Modeling and Simulation Engineer working on Live-Virtual-Constructive (LVC) environments: live flight telemetry blended with virtual and constructive simulation.">
+  <HeaderComponent />
+  <main>
+    <HeroComponent />
+    <ReportsComponent />
+    <EquipmentComponent />
+    <DebriefComponent />
+  </main>
   <FooterComponent />
 </Layout>

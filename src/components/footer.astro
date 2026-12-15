@@ -1,74 +1,84 @@
 ---
 import ContactModal from '@/components/ContactModal.astro';
+const year = new Date().getFullYear();
 ---
 
 <ContactModal />
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <span class="footer-copy">2026 JACK HAEK. ENGINEERED FOR PRECISION.</span>
-    <nav class="footer-links" aria-label="Social links">
-      <a href="https://github.com/JackHaek" target="_blank" class="footer-link">Github</a>
-      <a href="https://www.linkedin.com/in/jackhaek" target="_blank" class="footer-link">LinkedIn</a>
-      <button data-open-contact class="footer-link footer-link--btn">Email</button>
+<footer class="strap">
+  <div class="page strap-inner">
+    <p class="strap-end">End of card stack</p>
+    <nav class="strap-links" aria-label="Elsewhere">
+      <a href="https://github.com/JackHaek" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jackhaek" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/JackHaekCV.pdf" download>CV (PDF)</a>
+      <button type="button" data-open-contact>Email</button>
     </nav>
+    <p class="strap-copy">© {year} Jack Haek</p>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background: var(--surface-container-low);
-    padding: var(--space-10) var(--space-6);
+  /* The kneeboard's elastic leg strap */
+  .strap {
+    margin-top: var(--s-9);
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 5px),
+      var(--sage-shade);
+    color: var(--card);
+    border-top: 3px solid #4a4e3a;
   }
 
-  .footer-inner {
-    display: flex;
+  .strap-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    max-width: 1280px;
-    margin: 0 auto;
+    gap: var(--s-3) var(--s-5);
+    padding-block: var(--s-6);
   }
 
-  .footer-copy {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
-    letter-spacing: 0.2em;
+  .strap-end {
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    font-stretch: 78%;
     text-transform: uppercase;
-    color: var(--text-muted);
   }
 
-  .footer-links {
+  .strap-links {
     display: flex;
-    gap: var(--space-6);
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
   }
 
-  .footer-link {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    transition: color var(--duration-base) var(--ease-kinetic);
-  }
-
-  .footer-link:hover {
-    color: var(--on-surface-variant);
-  }
-
-  .footer-link--btn {
+  .strap-links a,
+  .strap-links button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     background: none;
     border: none;
-    padding: 0;
     cursor: pointer;
+    font-size: var(--fs-label);
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--card);
+    text-underline-offset: 4px;
   }
 
-  @media (max-width: 600px) {
-    .footer-inner {
-      flex-direction: column;
-      gap: var(--space-6);
-      text-align: center;
-    }
+  .strap-links a:hover,
+  .strap-links button:hover { text-decoration: underline; text-decoration-color: var(--card-yellow); }
+
+  .strap-copy {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    color: #dfe2d4;
+  }
+
+  @media (max-width: 640px) {
+    .strap-inner { grid-template-columns: 1fr; }
   }
 </style>

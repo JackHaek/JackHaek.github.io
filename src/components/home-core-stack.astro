@@ -1,191 +1,126 @@
 ---
-import { Image } from "astro:assets";
-import iconUrl from "@/assets/solar--share-circle-linear.svg";
+const equipment = [
+  { system: 'Distributed', items: 'Kubernetes / Docker' },
+  { system: 'Simulation', items: 'DIS / C++' },
+  { system: 'Real-time', items: 'SIL / LVC integration' },
+  { system: 'Telemetry', items: 'Python / gRPC' },
+];
 ---
 
-<section class="core-stack" id="stack">
-  <div class="stack-inner">
-
-    <!-- Left: content -->
-    <div class="stack-content">
-      <h2 class="section-title" data-reveal>CORE_STACK</h2>
-
-      <p class="stack-description" data-reveal data-reveal-delay="80">
-        The tools I reach for daily.
-        <strong>Containerized infrastructure</strong>, low-latency simulation
-        protocols, and hardware-in-the-loop verification pipelines for
-        safety-critical systems.
-      </p>
-
-      <div class="tech-grid">
-        <div class="tech-card" data-reveal data-reveal-delay="160">
-          <span class="tech-category">Distributed</span>
-          <span class="tech-name">Kubernetes / Docker</span>
-        </div>
-        <div class="tech-card" data-reveal data-reveal-delay="220">
-          <span class="tech-category">Simulation</span>
-          <span class="tech-name">DIS / C++</span>
-        </div>
-        <div class="tech-card" data-reveal data-reveal-delay="280">
-          <span class="tech-category">Real-Time</span>
-          <span class="tech-name">SIL / LVC Integration</span>
-        </div>
-        <div class="tech-card" data-reveal data-reveal-delay="340">
-          <span class="tech-category">Telemetry</span>
-          <span class="tech-name">Python / GRPC</span>
-        </div>
-      </div>
+<section class="equipment page" id="equipment" aria-labelledby="equipment-title">
+  <article class="card equip-card" data-reveal>
+    <div class="card-head">
+      <div><span class="cell-label">Card</span><span class="cell-value">03 / 04</span></div>
+      <div><span class="cell-label">Section</span><span class="cell-value">Equipment list</span></div>
     </div>
 
-    <!-- Right: decorative visual -->
-    <div class="stack-visual" aria-hidden="true" data-reveal data-reveal-delay="100">
-      <div class="ring ring--inner"></div>
-      <div class="stack-icon-wrap">
-        <Image src={iconUrl} alt="" width={60} height={60} class="stack-icon" />
-        <span class="stack-icon-label">LVC Mesh Control</span>
+    <div class="equip-grid">
+      <div class="equip-intro">
+        <h2 id="equipment-title" class="equip-title">Equipment</h2>
+        <p>
+          The tools I reach for daily. <strong>Containerized infrastructure</strong>,
+          low-latency simulation protocols, and hardware-in-the-loop verification
+          pipelines for safety-critical systems.
+        </p>
       </div>
-    </div>
 
-  </div>
+      <table class="equip-table">
+        <caption class="visually-hidden">Equipment in daily use</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">System</th><th scope="col">Equipment</th></tr>
+        </thead>
+        <tbody>
+          {equipment.map((row, i) => (
+            <tr>
+              <td class="eq-no">{String(i + 1).padStart(2, '0')}</td>
+              <th scope="row">{row.system}</th>
+              <td class="eq-items">{row.items}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
 </section>
 
 <style>
-  .core-stack {
-    background: var(--surface-container-low);
-    padding: var(--space-20) var(--space-6);
-  }
+  .equipment { padding-top: var(--s-9); }
 
-  .stack-inner {
+  .equip-card { rotate: -0.25deg; }
+
+  .equip-card > .card-head { grid-template-columns: auto 1fr; grid-auto-flow: row; }
+
+  .equip-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 80px;
-    align-items: center;
-    max-width: 1280px;
-    margin: 0 auto;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s-6);
+    padding: var(--s-6) var(--s-5) var(--s-6);
   }
 
-  /* ── Left ── */
-  .stack-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+  .equip-title {
+    font-size: var(--fs-h1);
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: var(--s-4);
+  }
+
+  .equip-intro p { max-width: 42ch; color: var(--ink-2); }
+  .equip-intro strong { color: var(--ink); font-weight: 650; }
+
+  .equip-table {
+    width: 100%;
+    border-collapse: collapse;
     align-self: start;
+    border-top: 1.5px solid var(--rule);
   }
 
-  .section-title {
-    font-family: var(--font-display);
-    font-size: var(--display-sm);
+  .equip-table thead th {
+    font-size: var(--fs-micro);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--on-surface);
-    line-height: 1.1;
-  }
-
-  .stack-description {
-    font-family: var(--font-body);
-    font-size: var(--body-lg);
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  .stack-description strong {
-    color: var(--on-surface);
-    font-weight: 400;
-  }
-
-  /* Tech grid */
-  .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
-    padding-top: var(--space-4);
-  }
-
-  .tech-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    background: var(--surface-container-high);
-    border-left: 2px solid var(--primary-container);
-    border-radius: 2px;
-    padding: var(--space-6) 24px var(--space-6) 26px;
-  }
-
-  .tech-category {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--primary-container);
+    color: var(--ink-3);
+    text-align: left;
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 1px solid var(--rule);
   }
 
-  .tech-name {
-    font-family: var(--font-display);
-    font-size: var(--body-lg);
+  .equip-table tbody tr { border-bottom: 1px solid var(--rule-soft); transition: background-color var(--t-fast) var(--ease-out); }
+  .equip-table tbody tr:hover { background: var(--card-tint); }
+
+  .equip-table td,
+  .equip-table tbody th {
+    padding: var(--s-4) var(--s-3);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .eq-no { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink-3); width: 3.5rem; }
+
+  .equip-table tbody th {
+    font-size: var(--fs-label);
     font-weight: 700;
-    color: var(--on-surface);
-  }
-
-  /* ── Right: decorative visual ── */
-  .stack-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 398px;
-  }
-
-  .ring {
-    position: absolute;
-    border: 1px solid;
-    border-radius: 12px;
-  }
-
-  .ring--inner {
-    width: 300px;
-    height: 300px;
-    border-color: rgba(0, 247, 247, 0.2);
-    animation: ring-rotate 18s linear infinite;
-  }
-
-  @keyframes ring-rotate {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-
-.stack-icon-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-4);
-    z-index: 1;
-  }
-
-  .stack-icon {
-    display: block;
-  }
-
-  .stack-icon-label {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
-    letter-spacing: 0.4em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-muted);
-    text-align: center;
+    color: var(--ink-2);
+    width: 9rem;
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .stack-inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-12);
-    }
+  .eq-items {
+    font-size: 1.35rem;
+    font-weight: 750;
+    font-stretch: 82%;
+    line-height: 1.2;
+    color: var(--ink);
+  }
 
-    .stack-visual {
-      display: none;
-    }
+  @media (max-width: 860px) {
+    .equip-grid { grid-template-columns: 1fr; padding: var(--s-5) var(--s-4); }
+    .equip-table tbody th { width: auto; }
+    .eq-no { width: 2.5rem; }
+    .eq-items { font-size: 1.1rem; }
   }
 </style>

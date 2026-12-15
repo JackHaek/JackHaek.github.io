@@ -1,0 +1,221 @@
+---
+/**
+ * A full-length card for one MDX writeup (project report or field note).
+ * The MDX body goes in the default slot and is styled by `.prose` in global.css.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { displayTitle } from '@/lib/format';
+
+interface Cell { label: string; value: string; href?: string }
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  tags: string[];
+  cells: Cell[];
+  stamp?: { label: string; ink?: boolean };
+  image?: ImageMetadata;
+  imageAlt?: string;
+  back: { href: string; label: string };
+  next?: { href: string; title: string; label: string };
+}
+
+const { slug, title, description, tags, cells, stamp, image, imageAlt, back, next } = Astro.props;
+---
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<div class="page doc-wrap">
+  <a href={back.href} class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6m0 0l5-5m-5 5l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    {back.label}
+  </a>
+
+  <article class="card doc">
+    <div class="card-head doc-head" style={`--cols:${cells.length}`}>
+      {cells.map((c) => (
+        <div>
+          <span class="cell-label">{c.label}</span>
+          <span class="cell-value">
+            {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.value}</a> : c.value}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <header class="doc-header">
+      <div class="doc-title-row">
+        <h1 class="doc-title" transition:name={`${slug}-title`}>{displayTitle(title)}</h1>
+        {stamp && <span class:list={['stamp', 'doc-stamp', stamp.ink && 'stamp--ink']}>{stamp.label}</span>}
+      </div>
+      <p class="doc-objective"><span class="doc-objective-label">Objective</span>{description}</p>
+      <ul class="equip" aria-label="Equipment">
+        {tags.map((t) => <li>{t}</li>)}
+      </ul>
+    </header>
+
+    {image && (
+      <div class="doc-photo">
+        <Image
+          src={image}
+          alt={imageAlt ?? ''}
+          widths={[720, 1080, 1440]}
+          sizes="(max-width: 1100px) 92vw, 1040px"
+          loading="eager"
+          class="doc-img"
+          transition:name={`${slug}-img`}
+        />
+      </div>
+    )}
+
+    <div class="prose doc-body">
+      <slot />
+    </div>
+
+    {next && (
+      <a href={next.href} class="doc-next">
+        <span class="cell-label">{next.label}</span>
+        <span class="doc-next-title">{displayTitle(next.title)}</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0l-5-5m5 5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+      </a>
+    )}
+  </article>
+</div>
+
+<style>
+  /* Reading progress: a red rule under the clip */
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    background: var(--red);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .read-progress { animation: read linear both; animation-timeline: scroll(root); }
+  }
+
+  @keyframes read { to { transform: scaleX(1); } }
+
+  .doc-wrap { padding-top: var(--s-6); }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    margin-bottom: var(--s-3);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--sage-ink);
+  }
+
+  .back-link svg { width: 16px; height: 16px; transition: transform var(--t-base) var(--ease-out); }
+  .back-link:hover svg { transform: translateX(-4px); }
+
+  .doc { max-width: 1120px; }
+
+  .doc-head {
+    grid-template-columns: repeat(var(--cols), auto);
+    grid-auto-flow: row;
+  }
+
+  .doc-head > *:last-child { min-width: 0; }
+
+  .doc-header {
+    padding: clamp(var(--s-5), 4vw, var(--s-7)) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-5);
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .doc-title-row { display: flex; align-items: flex-start; gap: var(--s-5); justify-content: space-between; }
+
+  .doc-title {
+    font-size: var(--fs-h1);
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-wrap: balance;
+    max-width: 18ch;
+  }
+
+  .doc-stamp { margin-top: var(--s-2); font-size: var(--fs-small); }
+
+  .doc-objective {
+    max-width: 62ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .doc-objective-label {
+    display: block;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 2px;
+  }
+
+  .doc-photo {
+    margin: 0 clamp(var(--s-4), 4vw, var(--s-7));
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--rule-soft);
+    box-shadow: 0 10px 20px -12px rgba(27, 30, 20, 0.5);
+    rotate: -0.3deg;
+  }
+
+  .doc-img { width: 100%; max-height: 520px; object-fit: cover; }
+
+  .doc-body {
+    padding: var(--s-7) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-8);
+  }
+
+  .doc-next {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'label icon' 'title icon';
+    align-items: center;
+    gap: 2px var(--s-4);
+    padding: var(--s-5) clamp(var(--s-4), 4vw, var(--s-7));
+    border-top: 1.5px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color var(--t-fast) var(--ease-out);
+  }
+
+  .doc-next:hover { background: var(--card-tint); }
+  .doc-next .cell-label { grid-area: label; }
+  .doc-next svg { grid-area: icon; width: 24px; height: 24px; transition: transform var(--t-base) var(--ease-out); }
+  .doc-next:hover svg { transform: translateX(4px); }
+
+  .doc-next-title {
+    grid-area: title;
+    font-size: var(--fs-h3);
+    font-weight: 850;
+    font-stretch: 78%;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .doc-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc-head > * { border-bottom: 1px solid var(--rule); }
+    .doc-head > *:nth-child(2n) { border-right: none; }
+    .doc-title-row { flex-direction: column; gap: var(--s-3); }
+  }
+</style>

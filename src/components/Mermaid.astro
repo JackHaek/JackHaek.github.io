@@ -10,50 +10,30 @@ const { chart } = Astro.props;
 <script>
   import mermaid from 'mermaid';
 
-  const DARK = {
-    background:          '#0e0e11',
-    mainBkg:             '#222225',
-    primaryColor:        '#222225',
-    primaryTextColor:    '#e3e2e6',
-    primaryBorderColor:  '#46454a',
-    secondaryColor:      '#2a2a2d',
-    tertiaryColor:       '#1b1b1e',
-    lineColor:           '#00dddd',
-    nodeBorder:          '#46454a',
-    clusterBkg:          '#1b1b1e',
-    clusterBorder:       '#46454a',
-    titleColor:          '#e3e2e6',
-    edgeLabelBackground: '#1b1b1e',
-    fontFamily:          'Inter, sans-serif',
-    fontSize:            '18px',
-  };
-
-  const LIGHT = {
-    background:          '#f0f0f4',
-    mainBkg:             '#e4e4e8',
-    primaryColor:        '#e4e4e8',
-    primaryTextColor:    '#1a1a1e',
-    primaryBorderColor:  '#c6c5ca',
-    secondaryColor:      '#dedee2',
-    tertiaryColor:       '#eaeaee',
-    lineColor:           '#00878a',
-    nodeBorder:          '#c6c5ca',
-    clusterBkg:          '#eaeaee',
-    clusterBorder:       '#c6c5ca',
-    titleColor:          '#1a1a1e',
-    edgeLabelBackground: '#eaeaee',
-    fontFamily:          'Inter, sans-serif',
-    fontSize:            '18px',
+  const INK = {
+    background:          '#fcfcf9',
+    mainBkg:             '#fcfcf9',
+    primaryColor:        '#fcfcf9',
+    primaryTextColor:    '#15171a',
+    primaryBorderColor:  '#15171a',
+    secondaryColor:      '#f1f2ec',
+    tertiaryColor:       '#f1f2ec',
+    lineColor:           '#15171a',
+    nodeBorder:          '#15171a',
+    clusterBkg:          '#f1f2ec',
+    clusterBorder:       '#6a6e67',
+    titleColor:          '#15171a',
+    edgeLabelBackground: '#fcfcf9',
+    fontFamily:          "'Archivo Variable', Arial, sans-serif",
+    fontSize:            '16px',
   };
 
   async function renderAll() {
-    const isDark = document.documentElement.dataset.theme !== 'light';
-
     mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
       htmlLabels: false,
-      themeVariables: isDark ? DARK : LIGHT,
+      themeVariables: INK,
     });
 
     const wraps = document.querySelectorAll<HTMLElement>('[data-mermaid-chart]');
@@ -91,25 +71,4 @@ const { chart } = Astro.props;
   // once and DOMContentLoaded never fires again on soft navigation.
   document.addEventListener('astro:page-load', renderAll);
 
-  // Re-render when the user toggles dark/light mode.
-  new MutationObserver(renderAll).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme'],
-  });
 </script>
-
-<style is:global>
-  .mermaid-wrap {
-    background: var(--surface-container-lowest);
-    border: 1px solid var(--surface-container-high);
-    padding: var(--space-8);
-    margin: var(--space-8) 0;
-    overflow-x: auto;
-    display: flex;
-    justify-content: center;
-  }
-
-  .mermaid-wrap svg text {
-    font-size: 18px;
-  }
-</style>

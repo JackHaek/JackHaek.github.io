@@ -1,49 +1,67 @@
 ---
-import HeaderComponent from '@/components/header.astro';
 import Layout from '@/layouts/Layout.astro';
+import HeaderComponent from '@/components/header.astro';
 import FooterComponent from '@/components/footer.astro';
-import { Image } from "astro:assets";
-import professionalPhoto from "@/assets/professional2.png";
-import { getCollection, render } from 'astro:content';
 import TimelineEntry from '@/components/TimelineEntry.astro';
 import EducationEntry from '@/components/EducationEntry.astro';
+import { Image } from 'astro:assets';
+import professionalPhoto from '@/assets/professional2.png';
+import { getCollection, render } from 'astro:content';
 
-const allExperience = await getCollection('experience');
-const experienceEntries = allExperience.sort((a, b) => a.data.order - b.data.order);
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
 
-const allEducation = await getCollection('education');
-const educationEntries = allEducation.sort((a, b) => a.data.order - b.data.order);
-
+const domains = ['Real-time simulation', 'Distributed systems', 'Cloud-native infrastructure', 'Aero / defense integration'];
+const core = [
+  { label: 'C++', value: 'Systems' },
+  { label: 'Kubernetes', value: 'Orchestration' },
+  { label: 'gRPC / Protobuf', value: 'Comms' },
+  { label: 'Python', value: 'Data & ML' },
+];
+const years = [
+  { label: 'Software engineering', value: 6 },
+  { label: 'Python', value: 5 },
+  { label: 'C++', value: 3 },
+  { label: 'Data / ML', value: 2 },
+];
+const maxYears = Math.max(...years.map((y) => y.value));
 ---
 
 <Layout title="About | Jack Haek" description="Modeling and Simulation Engineer working on Live-Virtual-Constructive environments for aerospace and autonomous systems programs.">
   <HeaderComponent />
 
-  <main class="about-main">
+  <main class="page about-main">
 
-    <!-- ── Hero: Profile ─────────────────────────────────────── -->
-    <section class="profile-section">
-      <div class="profile-grid">
+    <!-- Crew record -->
+    <article class="card crew">
+      <div class="card-head crew-head">
+        <div><span class="cell-label">Record</span><span class="cell-value">Crew</span></div>
+        <div><span class="cell-label">Name</span><span class="cell-value">Jack Haek</span></div>
+        <div><span class="cell-label">Position</span><span class="cell-value">Modeling &amp; Simulation Engineer</span></div>
+      </div>
 
-        <!-- Photo -->
-        <div class="photo-col">
-          <div class="photo-glow"></div>
-          <div class="photo-frame" data-reveal data-reveal-delay="60">
-            <Image src={professionalPhoto} alt="Jack Haek" class="portrait"></Image>
-            <div class="portrait-desat" aria-hidden="true"></div>
-          </div>
-        </div>
+      <div class="crew-body">
+        <figure class="id-photo">
+          <svg class="paper-clip" viewBox="0 0 24 64" aria-hidden="true">
+            <path d="M8 60 V12 a6 6 0 0 1 12 0 V50 a4 4 0 0 1 -8 0 V18" fill="none" stroke="#8f948e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <Image
+            src={professionalPhoto}
+            alt="Portrait of Jack Haek"
+            widths={[360, 540, 720]}
+            sizes="(max-width: 760px) 70vw, 340px"
+            loading="eager"
+            class="id-img"
+          />
+        </figure>
 
-        <!-- Bio -->
-        <div class="bio-col">
-          <p class="role-label" data-reveal data-reveal-delay="0">Modeling and Simulation Engineer</p>
-
-          <h1 class="bio-name" data-reveal data-reveal-delay="80">JACK HAEK.</h1>
-
-          <div class="bio-body" data-reveal data-reveal-delay="160">
+        <div class="crew-bio">
+          <h1 class="crew-name">Jack Haek</h1>
+          <p class="crew-role">Modeling and Simulation Engineer</p>
+          <div class="crew-text">
             <p>
               Modeling and Simulation Engineer working on Live-Virtual-Constructive
-              (LVC) environments — blending live flight telemetry, virtual simulations,
+              (LVC) environments: blending live flight telemetry, virtual simulations,
               and constructive models into unified training and test systems.
             </p>
             <p>
@@ -51,28 +69,29 @@ const educationEntries = allEducation.sort((a, b) => a.data.order - b.data.order
               aerospace and autonomous systems programs.
             </p>
           </div>
-
-          <div class="bio-actions" data-reveal data-reveal-delay="240">
-            <a href="/JackHaekCV.pdf" download class="btn-primary">Download CV</a>
-            <button id="contact-btn" data-open-contact class="btn-ghost">Get in Touch</button>
+          <div class="crew-actions">
+            <a href="/JackHaekCV.pdf" download class="btn btn--solid">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+              Download CV
+            </a>
+            <button type="button" class="btn" data-open-contact>Get in touch</button>
           </div>
         </div>
-
       </div>
-    </section>
+    </article>
 
-    <!-- ── Experience Timeline ────────────────────────────────── -->
-    <section class="experience-section">
-      <div class="section-header section-header--left" data-reveal>
-        <h2 class="section-title">EXPERIENCE_LOG</h2>
-        <div class="divider-line"></div>
-      </div>
-
-      <div class="timeline">
-        {experienceEntries.map(async (entry, i) => {
-          const { Content } = await render(entry);
-          return (
-            <div data-reveal data-reveal-delay={i * 80}>
+    <!-- Flight log -->
+    <section class="section" aria-labelledby="log-title">
+      <h2 id="log-title" class="ground-heading">
+        Flight log
+        <span class="ground-count">{experience.length} entries</span>
+      </h2>
+      <div class="card flight-log" data-reveal>
+        <div class="fl-cols" aria-hidden="true"><span>Dates</span><span>Organization · role · notes</span></div>
+        <ol class="fl-list">
+          {experience.map(async (entry) => {
+            const { Content } = await render(entry);
+            return (
               <TimelineEntry
                 title={entry.data.title}
                 company={entry.data.company}
@@ -83,505 +102,242 @@ const educationEntries = allEducation.sort((a, b) => a.data.order - b.data.order
               >
                 <Content />
               </TimelineEntry>
-            </div>
-          );
-        })}
+            );
+          })}
+        </ol>
       </div>
     </section>
 
-    <!-- ── Technical Stack ────────────────────────────────────── -->
-    <section class="stack-section">
-      <div class="section-header section-header--right" data-reveal>
-        <div class="divider-line"></div>
-        <h2 class="section-title">TECHNICAL_STACK</h2>
-      </div>
-
-      <div class="skills-grid">
-
-        <!-- Card 1: Key Domains (wide) -->
-        <div class="skill-card skill-card--wide skill-card--edu" data-reveal data-reveal-delay="0">
-          <h3 class="skill-title">Key Domains</h3>
-          <p class="skill-desc">
-            Simulation, infrastructure, and aerospace — the areas
-            I spend most of my time in.
-          </p>
-          <ul class="feature-grid">
-            <li class="feature-item">
-              <span class="feature-dot"></span>
-              <span>Real-Time Simulation</span>
-            </li>
-            <li class="feature-item">
-              <span class="feature-dot"></span>
-              <span>Distributed Systems</span>
-            </li>
-            <li class="feature-item">
-              <span class="feature-dot"></span>
-              <span>Cloud-Native Infrastructure</span>
-            </li>
-            <li class="feature-item">
-              <span class="feature-dot"></span>
-              <span>Aero / Defense Integration</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Card 2: Core Performance — Currently Working With -->
-        <div class="skill-card skill-card--perf" data-reveal data-reveal-delay="60">
-          <h3 class="skill-title">Core Performance</h3>
-          <ul class="perf-list">
-            <li class="perf-item">
-              <span class="perf-label">C++</span>
-              <span class="perf-value">Systems</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">Kubernetes</span>
-              <span class="perf-value">Orchestration</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">gRPC / Protobuf</span>
-              <span class="perf-value">Comms</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">Python</span>
-              <span class="perf-value">Data & ML</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Card 3: Reliability — Years of Experience by Domain -->
-        <div class="skill-card skill-card--rel" data-reveal data-reveal-delay="120">
-          <h3 class="skill-title">Reliability</h3>
-          <ul class="perf-list">
-            <li class="perf-item">
-              <span class="perf-label">Software Engineering</span>
-              <span class="perf-value">6 yrs</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">Python</span>
-              <span class="perf-value">5 yrs</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">C++</span>
-              <span class="perf-value">3 yrs</span>
-            </li>
-            <li class="perf-item">
-              <span class="perf-label">Data / ML</span>
-              <span class="perf-value">2 yrs</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Card 4: Education (wide) -->
-        <div class="skill-card skill-card--wide-right skill-card--accent-border" data-reveal data-reveal-delay="180">
-          <h3 class="skill-title">Education</h3>
-          <div class="edu-entries">
-            {educationEntries.map((entry, i) => (
-              <Fragment>
-                <EducationEntry
-                  institution={entry.data.institution}
-                  degree={entry.data.degree}
-                  year={entry.data.year}
-                  details={entry.data.details}
-                />
-                {i < educationEntries.length - 1 && <div class="edu-divider"></div>}
-              </Fragment>
+    <!-- Ratings -->
+    <section class="section" aria-labelledby="ratings-title">
+      <h2 id="ratings-title" class="ground-heading">Ratings</h2>
+      <div class="ratings">
+        <article class="card rating" data-reveal>
+          <h3 class="card-rule-head">Key domains</h3>
+          <p class="rating-note">Simulation, infrastructure, and aerospace: the areas I spend most of my time in.</p>
+          <ul class="domain-list">
+            {domains.map((d) => (
+              <li>
+                <span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 11l4.5 4.5L17 4" /></svg></span>
+                {d}
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </article>
 
+        <article class="card rating" data-reveal data-reveal-delay="80">
+          <h3 class="card-rule-head">Working with now</h3>
+          <dl class="kv">
+            {core.map((c) => (
+              <div><dt>{c.label}</dt><dd>{c.value}</dd></div>
+            ))}
+          </dl>
+        </article>
+
+        <article class="card rating" data-reveal data-reveal-delay="160">
+          <h3 class="card-rule-head">Years logged</h3>
+          <dl class="hours">
+            {years.map((y) => (
+              <div>
+                <dt>{y.label}</dt>
+                <dd>
+                  <span class="hours-bar" style={`--w:${(y.value / maxYears) * 100}%`} aria-hidden="true"></span>
+                  <span class="hours-n">{y.value} yrs</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Qualifications -->
+    <section class="section" aria-labelledby="qual-title">
+      <h2 id="qual-title" class="ground-heading">Qualifications</h2>
+      <div class="card" data-reveal>
+        <ol class="quals">
+          {education.map((e) => (
+            <EducationEntry
+              institution={e.data.institution}
+              degree={e.data.degree}
+              year={e.data.year}
+              details={e.data.details}
+            />
+          ))}
+        </ol>
       </div>
     </section>
 
   </main>
 
   <FooterComponent />
-
 </Layout>
 
 <style>
-  /* ── Page shell ──────────────────────────────────────────── */
-  .about-main {
-    background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    gap: 128px;
-    padding: 128px var(--space-6) 224px;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
+  .about-main { padding-top: var(--s-6); }
 
-  /* ── Shared section header ───────────────────────────────── */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin-bottom: 64px;
-  }
+  .crew-head { grid-template-columns: auto auto 1fr; grid-auto-flow: row; }
 
-  .section-header--right {
-    flex-direction: row-reverse;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: var(--display-sm);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--on-surface);
-    white-space: nowrap;
-  }
-
-  .divider-line {
-    flex: 1;
-    height: 1px;
-    background: rgba(58, 74, 73, 0.2);
-  }
-
-  /* ── Profile section ─────────────────────────────────────── */
-  .profile-section {
-    padding-top: 80px; /* nav clearance */
-  }
-
-  .profile-grid {
+  .crew-body {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-8);
+    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+    gap: clamp(var(--s-5), 5vw, var(--s-8));
+    padding: clamp(var(--s-5), 4vw, var(--s-7)) clamp(var(--s-4), 4vw, var(--s-7));
     align-items: start;
   }
 
-  /* Photo — cols 1-5 */
-  .photo-col {
-    grid-column: 1 / span 5;
+  .id-photo {
     position: relative;
+    padding: 8px 8px 28px;
+    background: #fff;
+    border: 1px solid var(--rule-soft);
+    box-shadow: 0 12px 22px -12px rgba(27, 30, 20, 0.55);
+    rotate: -2deg;
   }
 
-  .photo-glow {
+  .id-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+
+  .paper-clip {
     position: absolute;
-    inset: -16px;
-    background: rgba(0, 247, 247, 0.1);
-    border-radius: 12px;
-    filter: blur(20px);
-    opacity: 0.5;
-    pointer-events: none;
+    top: -22px;
+    right: 28px;
+    width: 22px;
+    height: 60px;
+    z-index: 1;
   }
 
-  .photo-frame {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-top: 4px solid var(--primary-container);
-    border-left: 4px solid var(--primary-container);
-    box-shadow: var(--shadow-float);
-  }
-
-  .portrait {
-    width: 100%;
-    height: 150%;
-    object-fit: cover;
-    object-position: top center;
-    margin-top: 0%;
-    display: block;
-  }
-
-  /* Desaturation overlay (white + saturation blend) */
-  .portrait-desat {
-    position: absolute;
-    inset: 0;
-    background: white;
-    mix-blend-mode: saturation;
-    pointer-events: none;
-    opacity: 1;
-    transition: opacity 0.4s ease;
-  }
-
-  .photo-frame:hover .portrait-desat {
-    opacity: 0;
-  }
-
-  /* Bio — cols 6-12 */
-  .bio-col {
-    grid-column: 6 / span 7;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    padding-top: var(--space-4);
-  }
-
-  .role-label {
-    font-family: var(--font-display);
-    font-size: var(--label-md);
-    font-weight: 400;
-    letter-spacing: 0.2em;
+  .crew-name {
+    font-size: var(--fs-display);
+    font-weight: 900;
+    font-stretch: 70%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
-    color: var(--primary-container);
+    color: var(--ink);
   }
 
-  .bio-name {
-    font-family: var(--font-display);
-    font-size: 6rem;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    color: var(--on-surface);
+  .crew-role {
+    margin-top: var(--s-3);
+    font-size: var(--fs-lead);
+    font-weight: 650;
+    font-stretch: 88%;
+    color: var(--ink);
   }
 
-  .bio-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    max-width: 672px;
-  }
+  .crew-text { margin-top: var(--s-5); display: grid; gap: var(--s-3); max-width: 56ch; color: var(--ink-2); }
 
-  .bio-body p {
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 2rem;
-    color: var(--text-secondary);
-  }
+  .crew-actions { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); }
 
-  .bio-actions {
-    display: flex;
-    gap: var(--space-6);
-    align-items: center;
-    padding-top: var(--space-8);
-  }
+  .section { padding-top: var(--s-9); }
 
-  /* ── Timeline ────────────────────────────────────────────── */
-  .experience-section {
-    display: flex;
-    flex-direction: column;
-  }
+  .flight-log { rotate: -0.2deg; }
 
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-10);
-    position: relative;
-    padding-left: var(--space-8);
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      var(--surface-container-high) 8%,
-      var(--surface-container-high) 92%,
-      transparent
-    );
-    pointer-events: none;
-  }
-
-  /* ── Skills bento grid ───────────────────────────────────── */
-  .stack-section {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .skills-grid {
+  .fl-cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 320px 286px;
-    gap: var(--space-6);
-  }
-
-  .skill-card {
-    background: var(--surface-container-low);
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  /* Column spans */
-  .skill-card--wide       { grid-column: 2 / span 2;  grid-row: 2; }
-  .skill-card--perf       { grid-column: 3;            grid-row: 1; }
-  .skill-card--rel        { grid-column: 1;            grid-row: 2; }
-  .skill-card--wide-right { grid-column: 1 / span 2;  grid-row: 1; }
-
-  .skill-card--accent-border {
-    border-left: 2px solid var(--primary-container);
-  }
-
-  .skill-card--perf {
-    background: var(--surface-container-low);
-  }
-
-  .skill-card--rel {
-    background: var(--surface-container-lowest);
-    border: 1px solid rgba(58, 74, 73, 0.1);
-  }
-
-  .skill-card--edu {
-    background: var(--surface-container-high);
-  }
-
-  .edu-entries {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 40px;
-    margin-top: auto;
-  }
-
-  .skill-title {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
+    grid-template-columns: 10rem 1fr;
+    gap: var(--s-5);
+    padding: var(--s-2) var(--s-5);
+    border-bottom: 1.5px solid var(--rule);
+    font-size: var(--fs-micro);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--on-surface);
-    line-height: 2rem;
+    color: var(--ink-3);
   }
 
-  .skill-desc {
-    font-family: var(--font-body);
-    font-size: var(--body-lg);
-    color: var(--text-secondary);
-    line-height: 24px;
-  }
+  .fl-list { list-style: none; }
+  .fl-list > :global(li:last-child) { border-bottom: none; }
 
-  /* Feature bullet grid (card 1) */
-  .feature-grid {
+  .ratings {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
-    list-style: none;
-    margin-top: auto;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: var(--s-5);
+    align-items: start;
   }
 
-  .feature-item {
+  .rating { padding: var(--s-3) var(--s-5) var(--s-5); }
+  .rating:nth-child(1) { rotate: 0.5deg; }
+  .rating:nth-child(2) { rotate: -0.7deg; margin-top: var(--s-4); }
+  .rating:nth-child(3) { rotate: 0.3deg; }
+
+  .rating .card-rule-head { border-top: none; margin-bottom: var(--s-4); }
+
+  .rating-note { color: var(--ink-2); font-size: var(--fs-small); margin-bottom: var(--s-4); }
+
+  .domain-list { list-style: none; display: grid; gap: var(--s-3); }
+
+  .domain-list li {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
-    color: var(--on-surface);
+    gap: var(--s-3);
+    font-weight: 650;
+    font-stretch: 92%;
+    color: var(--ink);
   }
 
-  .feature-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--primary-container);
-    flex-shrink: 0;
+  .tick {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    display: grid;
+    place-items: center;
   }
 
-  /* Perf list (card 2) */
-  .perf-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin-top: auto;
+  .tick svg {
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: translate(2px, -3px);
   }
 
-  .perf-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 9px;
-    border-bottom: 1px solid rgba(58, 74, 73, 0.2);
+  .kv, .hours { display: grid; }
+
+  .kv div, .hours div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: var(--s-3);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--rule-soft);
   }
 
-  .perf-label {
-    font-family: var(--font-body);
-    font-size: var(--label-md);
-    color: var(--on-surface);
+  .kv div:last-child, .hours div:last-child { border-bottom: none; }
+
+  .kv dt, .hours dt { font-weight: 650; color: var(--ink); }
+  .kv dd { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink-2); }
+
+  .hours div { grid-template-columns: 1fr; gap: 6px; }
+
+  .hours dd { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-3); }
+
+  .hours-bar {
+    height: 8px;
+    border: 1px solid var(--rule);
+    background:
+      linear-gradient(var(--ink), var(--ink)) left / var(--w) 100% no-repeat,
+      repeating-linear-gradient(-45deg, transparent 0 3px, var(--rule-soft) 3px 4px);
   }
 
-  .perf-value {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    color: var(--primary-container);
-  }
+  .hours-n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink); min-width: 5ch; text-align: right; }
 
-  /* Education (card 4) */
-  .edu-divider {
-    width: 1px;
-    height: 48px;
-    background: rgba(58, 74, 73, 0.3);
-    flex-shrink: 0;
-  }
+  .quals { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 
-  /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width: 960px) {
-    .about-main {
-      gap: 96px;
-      padding-top: 120px;
-    }
-
-    .profile-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .photo-col {
-      grid-column: 1;
-      max-width: 420px;
-    }
-
-    .bio-col {
-      grid-column: 1;
-    }
-
-    .bio-name {
-      font-size: 4rem;
-    }
-
-    .bio-body p {
-      font-size: 1.25rem;
-    }
-
-    .skills-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto;
-    }
-
-    .skill-card--wide       { grid-column: 1 / -1; grid-row: auto; }
-    .skill-card--perf       { grid-column: 1;      grid-row: auto; }
-    .skill-card--rel        { grid-column: 2;      grid-row: auto; }
-    .skill-card--wide-right { grid-column: 1 / -1; grid-row: auto; }
-
-    .edu-entries {
-      flex-direction: column;
-    }
-
-    .edu-divider {
-      width: 48px;
-      height: 1px;
-    }
+    .ratings { grid-template-columns: 1fr; }
+    .rating:nth-child(2) { margin-top: 0; }
   }
 
-  @media (max-width: 560px) {
-    .bio-name {
-      font-size: 3rem;
-    }
-
-    .bio-actions {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .skills-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .skill-card--wide,
-    .skill-card--perf,
-    .skill-card--rel,
-    .skill-card--wide-right {
-      grid-column: 1;
-      grid-row: auto;
-    }
+  @media (max-width: 760px) {
+    .crew-body { grid-template-columns: 1fr; }
+    .id-photo { max-width: 280px; }
+    .crew-head { grid-template-columns: auto 1fr; }
+    .crew-head > :first-child { display: none; }
+    .fl-cols { display: none; }
   }
-
 </style>

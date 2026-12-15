@@ -1,439 +1,215 @@
 ---
-import HeaderComponent from '@/components/header.astro';
 import Layout from '@/layouts/Layout.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import HeaderComponent from '@/components/header.astro';
 import FooterComponent from '@/components/footer.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
-import imgArrow from "@/assets/solar--arrow-right-up-linear.svg"
+import { slugOf } from '@/lib/format';
 
 const projects = (await getCollection('projects'))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 
-const total = projects.length;
-
-// Returns the CSS class for grid placement based on project index
-function gridClass(i: number): string {
-  if (i === total - 1 && total % 2 === 1) return 'proj-solo';
-  const pairEven = Math.floor(i / 2) % 2 === 0;
-  const isFirst  = i % 2 === 0;
-  if (pairEven) return isFirst ? 'proj-big-l' : 'proj-sm-r';
-  else          return isFirst ? 'proj-sm-l'  : 'proj-big-r';
-}
-
-// Big cards get a taller image + larger title; small cards get a shorter image
-function cardProps(i: number) {
-  if (i === total - 1 && total % 2 === 1)
-    return { imageHeight: '400px', titleSize: 'xl' as const };
-  const pairEven = Math.floor(i / 2) % 2 === 0;
-  const isFirst  = i % 2 === 0;
-  const isBig    = (pairEven && isFirst) || (!pairEven && !isFirst);
-  return isBig
-    ? { imageHeight: '450px', titleSize: 'xl' as const }
-    : { imageHeight: '420px', titleSize: 'md' as const };
-}
+const filters = ['Simulation', 'Software', 'Modeling'] as const;
+const counts = Object.fromEntries(filters.map((f) => [f, projects.filter((p) => p.data.filter === f).length]));
 ---
 
-<Layout title="Projects | Jack Haek" description="Engineering archive — modeling, simulation, and software projects built for precision and computational efficiency.">
+<Layout title="Projects | Jack Haek" description="Test reports: modeling, simulation, and software projects by Jack Haek, each written up with the problem, the approach, and the results.">
   <HeaderComponent />
 
-  <main class="projects-main">
+  <main class="page projects-main">
+    <header class="projects-head" data-reveal>
+      <h1 class="ground-title">Test reports</h1>
+      <p class="ground-note">
+        Modeling, simulation, and software projects, each written up like a
+        report: the problem, the approach, and what the numbers said.
+      </p>
+    </header>
 
-    <!-- ── Page Header ────────────────────────────────────────── -->
-    <div class="page-header">
-      <div class="page-header-left" data-reveal>
-        <h1 class="page-title">
-          ENGINEERING<br />ARCHIVE
-        </h1>
-        <p class="page-subtitle">
-          A curated selection of modeling, simulation, and software
-          architectures defined by precision and computational efficiency.
-        </p>
+    <div class="file">
+      <div class="tabs" role="group" aria-label="Filter reports by category">
+        <button class="tab" data-chip="all" aria-pressed="true">All <span class="tab-n">{projects.length}</span></button>
+        {filters.map((f) => (
+          <button class="tab" data-chip={f} aria-pressed="false" disabled={counts[f] === 0}>
+            {f} <span class="tab-n">{counts[f]}</span>
+          </button>
+        ))}
       </div>
 
-      <div class="filter-chips" role="group" aria-label="Filter projects" data-reveal data-reveal-delay="80">
-        <button class="filter-chip filter-chip--active" data-chip="all">All Work</button>
-        <button class="filter-chip" data-chip="Simulation">Simulation</button>
-        <button class="filter-chip" data-chip="Software">Software</button>
-        <button class="filter-chip" data-chip="Modeling">Modeling</button>
-      </div>
-    </div>
-
-    <!-- ── Project Grid ───────────────────────────────────────── -->
-    <div class="project-grid">
-      {projects.map((project, i) => {
-        const slug = project.id.split('/')[0];
-        const { imageHeight, titleSize } = cardProps(i);
-        return (
-          <a href={`/projects/${slug}`} class:list={['proj-link', gridClass(i)]} data-filter={project.data.filter}>
-            <ProjectCard
-              layout="gallery"
-              category={project.data.category}
-              title={project.data.title}
-              image={project.data.image?.src}
-              imageAlt={project.data.imageAlt}
-              imageHeight={imageHeight}
-              titleSize={titleSize}
-              description={project.data.description}
-              tags={project.data.tags}
-              featured={project.data.featured}
-              transitionName={slug}
-            />
-          </a>
-        );
-      })}
-      <div class="proj-empty is-hidden" id="proj-empty" aria-live="polite">NOTHING_HERE_YET.</div>
-    </div>
-
-    <!-- ── CTA Section ────────────────────────────────────────── -->
-    <div class="cta-section" data-reveal>
-      <div class="cta-bg-text" aria-hidden="true">0101</div>
-      <div class="cta-content">
-        <h2 class="cta-title">
-          QUESTIONS ABOUT<br />THIS WORK?
-        </h2>
-        <p class="cta-desc">
-          Happy to talk through any of these projects — the technical details,
-          the tradeoffs, or what I learned along the way.
-        </p>
-        <button data-open-contact class="cta-btn">
-          GET IN TOUCH
-          <Image src={imgArrow} alt="" width={16} height={16} class="cta-btn-icon"/>
-        </button>
+      <div class="file-body">
+        <ol class="report-grid" aria-live="polite">
+          {projects.map((p, i) => (
+            <li class="report-slot" data-filter={p.data.filter} style={`--i:${i}`}>
+              <ProjectCard
+                slug={slugOf(p.id)}
+                title={p.data.title}
+                category={p.data.category}
+                description={p.data.description}
+                tags={p.data.tags}
+                status={p.data.status}
+                publishDate={p.data.publishDate}
+                image={p.data.image}
+                imageAlt={p.data.imageAlt}
+                headingLevel="h2"
+              />
+            </li>
+          ))}
+        </ol>
+        <p class="empty is-hidden" id="proj-empty">No reports filed under this category yet.</p>
       </div>
     </div>
 
+    <aside class="card ask" data-reveal>
+      <h2 class="ask-title">Questions about this work?</h2>
+      <p>
+        Happy to talk through any of these projects: the technical details,
+        the tradeoffs, or what I learned along the way.
+      </p>
+      <button type="button" class="btn btn--solid" data-open-contact>Send a message</button>
+    </aside>
   </main>
 
   <FooterComponent />
 </Layout>
 
 <script>
-  const PROJ_CLASSES = ['proj-big-l','proj-sm-r','proj-sm-l','proj-big-r','proj-solo','proj-half-l','proj-half-r'];
-  const FADE_MS    = 200;
-  const STAGGER_MS = 45;
-
-  function calcProjClass(i: number, total: number): string {
-    if (total === 1) return 'proj-solo';
-    if (total === 2) return i === 0 ? 'proj-half-l' : 'proj-half-r';
-    if (i === total - 1 && total % 2 === 1) return 'proj-solo';
-    const pairEven = Math.floor(i / 2) % 2 === 0;
-    const isFirst  = i % 2 === 0;
-    if (pairEven) return isFirst ? 'proj-big-l' : 'proj-sm-r';
-    return isFirst ? 'proj-sm-l' : 'proj-big-r';
-  }
-
-  async function applyProjFilter(activeFilter: string) {
-    const cards = [...document.querySelectorAll<HTMLElement>('.proj-link')];
-    const currentlyVisible = cards.filter(c => !c.classList.contains('is-hidden'));
-
-    // Phase 1: fade out all currently visible cards
-    currentlyVisible.forEach(c => { c.style.opacity = '0'; c.style.transform = 'scale(0.96)'; });
-    await new Promise(r => setTimeout(r, FADE_MS));
-
-    // Phase 2: update visibility and recalculate grid placement
-    cards.forEach(c => {
-      const show = activeFilter === 'all' || c.dataset.filter === activeFilter;
-      if (!show) {
-        c.classList.add('is-hidden');
-        c.style.opacity = '';
-        c.style.transform = '';
-      } else {
-        c.classList.remove('is-hidden');
-      }
-    });
-
-    const visible = cards.filter(c => !c.classList.contains('is-hidden'));
-    visible.forEach((c, i) => {
-      PROJ_CLASSES.forEach(cls => c.classList.remove(cls));
-      c.classList.add(calcProjClass(i, visible.length));
-      c.style.opacity = '0';
-      c.style.transform = 'translateY(10px) scale(0.97)';
-    });
-
-    // Phase 3: stagger fade-in
-    visible.forEach((c, i) => {
-      setTimeout(() => { c.style.opacity = ''; c.style.transform = ''; }, i * STAGGER_MS);
-    });
-
-    // Empty state
-    const empty = document.getElementById('proj-empty');
-    empty?.classList.toggle('is-hidden', visible.length > 0);
-  }
+  import { setupTilt } from '@/scripts/tilt';
 
   function setupFilters() {
-    const chips = document.querySelectorAll<HTMLButtonElement>('[data-chip]');
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('filter-chip--active'));
-        chip.classList.add('filter-chip--active');
-        applyProjFilter(chip.dataset.chip!);
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.projects-main [data-chip]');
+    const slots = [...document.querySelectorAll<HTMLElement>('.report-slot')];
+    const empty = document.getElementById('proj-empty');
+    if (!tabs.length) return;
+
+    const apply = (filter: string) => {
+      let shown = 0;
+      slots.forEach((s) => {
+        const show = filter === 'all' || s.dataset.filter === filter;
+        s.classList.toggle('is-hidden', !show);
+        if (show) {
+          s.style.setProperty('--n', String(shown));
+          s.classList.remove('is-dealing');
+          void s.offsetWidth; // restart the deal animation
+          s.classList.add('is-dealing');
+          shown++;
+        }
+      });
+      empty?.classList.toggle('is-hidden', shown > 0);
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        apply(tab.dataset.chip!);
       });
     });
+
+    setupTilt();
   }
 
   document.addEventListener('astro:page-load', setupFilters);
 </script>
 
 <style>
-  /* ── Page shell ──────────────────────────────────────────── */
-  .projects-main {
-    background: var(--surface);
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 128px var(--space-6) var(--space-20);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-20);
-  }
+  .projects-main { padding-top: var(--s-8); }
 
-  /* ── Page header ─────────────────────────────────────────── */
-  .page-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-8);
-    padding-top: 80px; /* nav clearance */
-  }
-
-  .page-header-left {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    max-width: 672px;
-  }
-
-  .page-title {
-    font-family: var(--font-display);
-    font-size: 4.5rem;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    color: var(--primary-container);
-  }
-
-  .page-subtitle {
-    font-family: var(--font-body);
-    font-size: var(--title-lg);
-    font-weight: 300;
-    line-height: 1.625;
-    color: var(--text-secondary);
-    max-width: 512px;
-  }
-
-  /* Filter chips */
-  .filter-chips {
-    display: flex;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-
-  .filter-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-4) var(--space-6);
-    border-radius: var(--radius-md);
-    border: none;
-    background: var(--surface-container-high);
-    color: var(--text-secondary);
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 700;
-    letter-spacing: 0.2em;
+  .ground-title {
+    font-size: var(--fs-display);
+    font-weight: 900;
+    font-stretch: 70%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: background var(--duration-base) var(--ease-kinetic),
-                color var(--duration-base) var(--ease-kinetic);
+    color: var(--sage-ink);
+    margin-bottom: var(--s-4);
   }
 
-  .filter-chip--active {
-    background: var(--primary-container);
-    color: var(--on-primary-container);
+  .projects-head { margin-bottom: var(--s-5); }
+
+  /* A file folder: index tabs over a recessed body */
+  .file-body {
+    background: color-mix(in srgb, var(--sage-deep) 55%, transparent);
+    border-radius: 0 4px 4px 4px;
+    padding: clamp(var(--s-4), 3vw, var(--s-6));
+    box-shadow: inset 0 2px 8px rgba(27, 30, 20, 0.25);
   }
 
-  .filter-chip:not(.filter-chip--active):hover {
-    background: var(--surface-container-highest);
-  }
+  .tab-n { font-family: var(--font-mono); font-weight: 400; opacity: 0.8; margin-left: 4px; }
+  .tab:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* ── Project grid ────────────────────────────────────────── */
-  .project-grid {
+  .report-grid {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+    align-items: stretch;
   }
 
-  /* Link wrapper — fills its grid cell, removes link underline */
-  .proj-link {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
+  .report-slot:nth-child(4n + 1) { rotate: -0.6deg; }
+  .report-slot:nth-child(4n + 2) { rotate: 0.8deg; }
+  .report-slot:nth-child(4n + 3) { rotate: 0.4deg; }
+  .report-slot:nth-child(4n + 4) { rotate: -0.9deg; }
+
+  .report-slot:global(.is-hidden) { display: none; }
+
+  .report-slot:global(.is-dealing) {
+    animation: redeal 520ms var(--ease-out) both;
+    animation-delay: calc(var(--n, 0) * 60ms);
   }
 
-  .proj-link :global(.project-card) {
-    flex: 1;
-    transition: opacity var(--duration-base) var(--ease-kinetic);
+  @keyframes redeal {
+    from { opacity: 0; transform: translateY(40px) rotate(-3deg); }
+    to { opacity: 1; transform: none; }
   }
 
-  .proj-link:hover :global(.project-card) {
-    opacity: 1;
+  /* First load: scroll-driven deal for cards below the fold */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .report-slot:not(:global(.is-dealing)) {
+        animation: deal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
   }
 
-  /* Positional placement classes */
-  .proj-big-l { grid-column: 1 / span 8; }
-  .proj-sm-r  { grid-column: 9 / span 4; }
-  .proj-sm-l  { grid-column: 1 / span 4; }
-  .proj-big-r { grid-column: 5 / span 8; }
-  .proj-solo  { grid-column: 1 / -1; }
-
-  /* ── CTA section ─────────────────────────────────────────── */
-  .cta-section {
-    position: relative;
-    background: var(--surface-container-low);
-    padding: var(--space-10);
-    overflow: hidden;
+  @keyframes deal-in {
+    from { opacity: 0; transform: translateY(120px) rotate(calc(4deg - var(--i) * 1.5deg)); }
+    to { opacity: 1; transform: none; }
   }
 
-  .cta-bg-text {
-    position: absolute;
-    top: 0;
-    right: var(--space-6);
-    font-family: var(--font-display);
-    font-size: 12rem;
-    font-weight: 400;
-    color: var(--on-surface);
-    opacity: 0.1;
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .cta-content {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    max-width: 512px;
-  }
-
-  .cta-title {
-    font-family: var(--font-display);
-    font-size: var(--display-sm);
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1.1;
-    color: white;
-  }
-
-  .cta-desc {
-    font-family: var(--font-body);
-    font-size: var(--body-lg);
-    font-weight: 400;
-    line-height: 24px;
-    color: var(--text-secondary);
-    padding-bottom: var(--space-2);
-  }
-
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    align-self: flex-start;
-    padding: var(--space-4) 40px;
-    background: var(--primary-container);
-    border: none;
-    color: #006d6d;
-    font-family: var(--font-display);
-    font-size: var(--label-md);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: transform var(--duration-base) var(--ease-kinetic),
-                box-shadow var(--duration-base) var(--ease-kinetic);
-  }
-
-  .cta-btn:hover {
-    transform: scale(1.02);
-    box-shadow: 0 8px 24px rgba(0, 247, 247, 0.2);
-  }
-
-  .cta-btn-icon {
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .is-hidden { display: none; }
-
-  /* ── Card animation ──────────────────────────────────────── */
-  .proj-link {
-    transition: opacity 0.2s ease, transform 0.25s ease;
-  }
-
-  /* 2-item equal-halves layout */
-  .proj-half-l { grid-column: 1 / span 6; }
-  .proj-half-r { grid-column: 7 / span 6; }
-
-  /* Empty state */
-  .proj-empty {
-    grid-column: 1 / -1;
+  .empty {
+    padding: var(--s-7) var(--s-4);
     text-align: center;
-    padding: 80px var(--space-6);
-    font-family: var(--font-display);
-    font-size: var(--display-sm);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--text-secondary);
-    opacity: 0.4;
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    color: var(--card);
   }
 
-  /* ── Responsive ──────────────────────────────────────────── */
-  @media (max-width: 1024px) {
-    .page-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  .empty:global(.is-hidden) { display: none; }
 
-    /* Collapse to 2 equal columns.
-       Even pairs: big-l fills row, sm-r fills row (stacked full-width).
-       Odd pairs:  sm-l on left, big-r on right (side by side). */
-    .project-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .proj-big-l,
-    .proj-sm-r,
-    .proj-solo  { grid-column: 1 / -1; }
-
-    .proj-sm-l  { grid-column: 1; }
-    .proj-big-r { grid-column: 2; }
+  .ask {
+    margin-top: var(--s-8);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-5);
+    padding: var(--s-6) var(--s-5);
+    rotate: -0.3deg;
   }
 
-  @media (max-width: 640px) {
-    .projects-main {
-      padding-top: 100px;
-    }
+  .ask-title {
+    font-size: var(--fs-h2);
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
 
-    .page-title {
-      font-size: 3rem;
-    }
+  .ask p { color: var(--ink-2); max-width: 44ch; }
 
-    .filter-chips {
-      flex-wrap: wrap;
-    }
-
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .proj-big-l,
-    .proj-sm-r,
-    .proj-sm-l,
-    .proj-big-r,
-    .proj-solo  { grid-column: 1; }
-
-    .cta-bg-text {
-      font-size: 6rem;
-    }
+  @media (max-width: 860px) {
+    .report-grid { grid-template-columns: 1fr; }
+    .ask { grid-template-columns: 1fr; justify-items: start; }
   }
 </style>

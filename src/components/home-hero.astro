@@ -1,259 +1,459 @@
 ---
-import { Image } from "astro:assets";
-import ProfessionalPhoto from "@/assets/professional1.png";
+const now = new Date();
+const rev = `${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+
+const testPoints = [
+  { no: 'TP-1', name: 'Test reports', desc: 'Project writeups', href: '#reports', key: 'reports' },
+  { no: 'TP-2', name: 'Equipment', desc: 'Tools in daily use', href: '#equipment', key: 'equipment' },
+  { no: 'TP-3', name: 'Crew record', desc: 'Experience & education', href: '/about', key: '/about' },
+  { no: 'TP-4', name: 'Field notes', desc: 'Notes from the work', href: '/blog', key: '/blog' },
+  { no: 'TP-5', name: 'Debrief', desc: 'CV & contact', href: '#debrief', key: 'debrief' },
+];
 ---
 
-<section class="hero">
-  <div class="hero-inner">
-
-    <div class="hero-content">
-      <div class="hero-badge" data-reveal data-reveal-delay="0">
-        <span class="badge-dot"></span>
-        <span class="badge-label">LVC Engineering // Active</span>
-      </div>
-
-      <h1 class="hero-heading" data-reveal data-reveal-delay="80">
-        <span>JACK <em>HAEK</em>.</span>
-        <span class="muted">HYBRID</span>
-        <span>REALITY.</span>
-      </h1>
-
-      <p class="hero-description" data-reveal data-reveal-delay="160">
-        Modeling and Simulation Engineer specializing in
-        <strong>Live-Virtual-Constructive (LVC) environments</strong>.
-        Focus on blending live flight telemetry with simulated assets.
-      </p>
-
-      <div class="hero-actions" data-reveal data-reveal-delay="240">
-        <a href="/projects" class="btn-primary">View Projects</a>
-        <a href="#stack" class="btn-ghost">Technical Specs</a>
-      </div>
+<section class="hero page" aria-labelledby="hero-title">
+  <article class="card hero-card">
+    <div class="card-head hero-head">
+      <div><span class="cell-label">Card</span><span class="cell-value">01 / 04</span></div>
+      <div><span class="cell-label">Subject</span><span class="cell-value">Jack Haek</span></div>
+      <div class="hide-sm"><span class="cell-label">Role</span><span class="cell-value">Modeling &amp; Simulation Engineer</span></div>
+      <div><span class="cell-label">Program</span><span class="cell-value">Live · Virtual · Constructive</span></div>
+      <div class="hide-sm"><span class="cell-label">Rev</span><span class="cell-value">{rev}</span></div>
     </div>
 
-    <div class="hero-photo-wrap">
-      <div class="hero-glow"></div>
-      <div class="hero-photo-card" data-reveal data-reveal-delay="120">
-        <Image src={ProfessionalPhoto} alt="Jack Haek" class="hero-portrait" ></Image>
-        <span class="photo-ref">Ref: LVC_7702</span>
+    <div class="hero-body">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-name">Jack Haek</h1>
+        <p class="hero-line">Live flight meets simulated airspace.</p>
+        <p class="hero-objective">
+          <span class="objective-label">Objective</span>
+          Modeling and Simulation Engineer working on Live-Virtual-Constructive
+          (LVC) environments: blending live flight telemetry, virtual
+          simulations, and constructive models into unified training and test systems.
+        </p>
+        <div class="hero-actions">
+          <a href="/JackHaekCV.pdf" download class="btn btn--solid">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            Download CV
+          </a>
+          <button type="button" class="btn" data-open-contact>Send a message</button>
+        </div>
       </div>
+
+      <figure class="sketch" id="maneuver">
+        <div class="sketch-stage" data-stage></div>
+        <figcaption class="sketch-caption">
+          <span class="sketch-title">Maneuver sketch — LVC convergence</span>
+          <span class="stamp stamp--ink sketch-stamp">Synthetic data</span>
+          <ul class="sketch-legend">
+            <li><svg viewBox="0 0 36 6" aria-hidden="true"><line x1="0" y1="3" x2="36" y2="3" stroke="currentColor" stroke-width="2"/></svg>Live aircraft</li>
+            <li><svg viewBox="0 0 36 6" aria-hidden="true"><line x1="0" y1="3" x2="36" y2="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Virtual (simulator)</li>
+            <li><svg viewBox="0 0 36 6" aria-hidden="true"><line x1="0" y1="3" x2="36" y2="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.5 4"/></svg>Constructive</li>
+            <li class="legend-limit"><svg viewBox="0 0 36 6" aria-hidden="true"><line x1="0" y1="3" x2="36" y2="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="9 4"/></svg>Range limit</li>
+          </ul>
+        </figcaption>
+        <dl class="readout" aria-label="Live aircraft readout (synthetic)">
+          <div><dt>Clock</dt><dd data-ro="t">T+00:00.0</dd></div>
+          <div><dt>LIVE-1 alt</dt><dd data-ro="alt">—</dd></div>
+          <div><dt>Gnd spd</dt><dd data-ro="gs">—</dd></div>
+          <div><dt>Hdg</dt><dd data-ro="hdg">—</dd></div>
+        </dl>
+      </figure>
     </div>
 
-  </div>
+    <nav class="tp-table" aria-label="Test points">
+      <ol>
+        {testPoints.map((tp) => (
+          <li>
+            <a href={tp.href} data-tp={tp.key}>
+              <span class="tp-no">{tp.no}</span>
+              <span class="tp-box" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M3 11l4.5 4.5L17 4" /></svg>
+              </span>
+              <span class="tp-name">{tp.name}</span>
+              <span class="tp-desc">{tp.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </article>
 </section>
+
+<script>
+  import type { ManeuverHandle } from '@/scripts/maneuver';
+
+  let handle: ManeuverHandle | null = null;
+  let io: IntersectionObserver | null = null;
+
+  function tick(key: string) {
+    document.querySelector(`[data-tp="${key}"]`)?.classList.add('is-done');
+  }
+
+  async function init() {
+    const host = document.getElementById('maneuver');
+    if (!host) return;
+
+    const ro = (k: string) => host.querySelector<HTMLElement>(`[data-ro="${k}"]`);
+    const hero = host.closest('.hero') as HTMLElement | null;
+
+    try {
+      const { mountManeuver } = await import('@/scripts/maneuver');
+      if (!document.body.contains(host)) return;
+      const stage = host.querySelector<HTMLElement>('[data-stage]');
+      if (!stage) return;
+      handle = mountManeuver(stage, {
+        readout: { t: ro('t'), alt: ro('alt'), gs: ro('gs'), hdg: ro('hdg') },
+        scrollRange: () => (hero?.offsetHeight ?? window.innerHeight) * 0.9,
+      });
+    } catch {
+      host.classList.add('no-webgl');
+    }
+
+    // Test points tick off as their sections are reached, or once visited.
+    const visited: string[] = JSON.parse(sessionStorage.getItem('tp-visited') ?? '[]');
+    visited.forEach(tick);
+
+    io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        tick(e.target.id);
+        io?.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    ['reports', 'equipment', 'debrief'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io!.observe(el);
+    });
+  }
+
+  function teardown() {
+    handle?.dispose();
+    handle = null;
+    io?.disconnect();
+    io = null;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    if (document.getElementById('maneuver')) init();
+  });
+  document.addEventListener('astro:before-swap', teardown);
+</script>
 
 <style>
   .hero {
-    position: relative;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    padding: 0 var(--space-6);
-    background: var(--surface);
-    background-image: radial-gradient(
-      ellipse 60% 80% at -5% 50%,
-      rgba(58, 74, 73, 0.5) 0%,
-      transparent 70%
-    );
-    overflow: hidden;
+    padding-top: var(--s-5);
+    margin-top: -6px; /* tuck the card under the clip */
   }
 
-  .hero-inner {
+  .hero-card {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-8);
-    align-items: center;
-    max-width: 1280px;
-    margin: 0 auto;
-    width: 100%;
-    padding-top: 80px;
+    grid-template-rows: auto 1fr auto;
+    min-height: min(860px, calc(100svh - 58px - var(--s-5)));
   }
 
-  /* ── Left: 7 cols ── */
-  .hero-content {
-    grid-column: 1 / span 7;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
+  .hero-head { grid-template-columns: auto auto 1.4fr 1.4fr auto; grid-auto-flow: row; }
 
-  /* ── Right: 5 cols ── */
-  .hero-photo-wrap {
-    grid-column: 8 / span 5;
+  .hero-body {
     position: relative;
-    align-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
   }
 
-  /* Badge */
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    padding: 4px 12px;
-    background: var(--surface-container-high);
-    border-radius: 12px;
-  }
-
-  .badge-dot {
+  /* Copy sits on the card, over the left of the sketch */
+  .hero-copy {
     position: relative;
-    width: 8px;
-    height: 8px;
-    background: var(--primary-container);
-    border-radius: 50%;
-    margin-right: 12px;
-    flex-shrink: 0;
+    z-index: 2;
+    grid-area: 1 / 1;
+    align-self: start;
+    max-width: 34rem;
+    padding: clamp(var(--s-5), 4vw, var(--s-7)) clamp(var(--s-4), 3vw, var(--s-6));
+    pointer-events: none;
   }
 
-  .badge-dot::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--primary-container);
-    animation: dot-ping 2s ease-out infinite;
-  }
+  .hero-copy :is(a, button) { pointer-events: auto; }
 
-  @keyframes dot-ping {
-    0%   { transform: scale(1);   opacity: 0.6; }
-    70%  { transform: scale(2.4); opacity: 0;   }
-    100% { transform: scale(2.4); opacity: 0;   }
-  }
-
-  .badge-label {
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
-    letter-spacing: 0.2em;
+  .hero-name {
+    font-size: var(--fs-display);
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
-    color: var(--text-secondary);
+    color: var(--ink);
   }
 
-  /* Heading */
-  .hero-heading {
-    font-family: var(--font-display);
+  .hero-line {
+    margin-top: var(--s-3);
+    font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem);
+    font-weight: 600;
+    font-stretch: 85%;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .hero-objective {
+    margin-top: var(--s-5);
+    max-width: 40ch;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--ink-2);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+  }
+
+  .objective-label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--fs-micro);
     font-weight: 700;
-    font-size: 6rem;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    color: var(--on-surface);
-    display: flex;
-    flex-direction: column;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  .hero-heading em {
-    font-style: normal;
-    color: var(--primary-container);
-  }
-
-  .hero-heading .muted {
-    color: var(--text-muted);
-  }
-
-  /* Description */
-  .hero-description {
-    font-family: var(--font-body);
-    font-size: var(--title-lg);
-    font-weight: 400;
-    line-height: 1.625;
-    color: var(--text-secondary);
-    max-width: 576px;
-  }
-
-  .hero-description strong {
-    color: var(--on-surface);
-    font-weight: 400;
-  }
-
-  /* Actions */
   .hero-actions {
     display: flex;
-    gap: var(--space-6);
-    align-items: center;
-    padding-top: var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
   }
 
-  /* Photo */
-  .hero-glow {
-    position: absolute;
-    width: 256px;
-    height: 256px;
-    background: rgba(0, 247, 247, 0.1);
-    border-radius: 12px;
-    filter: blur(50px);
-    bottom: -40px;
-    left: -40px;
-    pointer-events: none;
-    z-index: 0;
-  }
+  .hero-actions .btn:not(.btn--solid) { background: var(--card); }
+  .hero-actions .btn:not(.btn--solid):hover { background: var(--ink); }
 
-  .hero-photo-card {
+  /* ── The sketch figure ────────────────────────────────── */
+  .sketch {
     position: relative;
-    background: var(--surface-container-low);
+    grid-area: 1 / 1;
+    min-height: 520px;
+    margin: 0;
     overflow: hidden;
-    z-index: 1;
+    cursor: crosshair;
   }
 
-  /* Faint inner frame overlay */
-  .hero-photo-card::after {
-    content: '';
+  .sketch-stage { position: absolute; inset: 0; }
+
+  .sketch :global(canvas) {
     position: absolute;
     inset: 0;
-    border: 20px solid rgba(14, 14, 17, 0.5);
-    pointer-events: none;
-  }
-
-  .hero-portrait {
     width: 100%;
-    height: 600px;
-    object-fit: cover;
-    object-position: top center;
-    opacity: 0.8;
+    height: 100%;
     display: block;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
   }
 
-  .photo-ref {
+  .sketch-stage:global(.is-live) :global(canvas) { opacity: 1; }
+
+  .sketch :global(.sketch-labels) { position: absolute; inset: 0; pointer-events: none; }
+
+  .sketch :global(.sketch-tag) {
     position: absolute;
-    bottom: 24px;
-    right: 24px;
-    background: var(--primary-container);
-    color: #006d6d;
-    font-family: var(--font-display);
-    font-size: var(--label-sm);
-    font-weight: 400;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    padding: 4px 12px;
+    left: 0;
+    top: 0;
+    margin: -26px 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    padding: 3px 4px 2px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--ink);
+    white-space: nowrap;
+    will-change: transform;
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 960px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-      padding-top: 120px;
-      padding-bottom: var(--space-12);
-    }
+  .sketch :global(.sketch-tag--live) { background: var(--ink); color: var(--card); }
+  .sketch :global(.sketch-tag--constructive) { border-style: dotted; margin-top: 8px; }
 
-    .hero-content {
-      grid-column: 1 / -1;
-    }
+  .sketch-caption {
+    position: absolute;
+    right: var(--s-4);
+    top: var(--s-4);
+    z-index: 2;
+    display: grid;
+    justify-items: end;
+    gap: var(--s-2);
+    text-align: right;
+  }
 
-    .hero-photo-wrap {
-      grid-column: 1 / -1;
-      max-width: 480px;
-    }
+  .sketch-title {
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
 
-    .hero-heading {
-      font-size: 4.5rem;
+  .sketch-stamp { font-size: 10px; transform: rotate(-2deg); }
+
+  .sketch-legend {
+    list-style: none;
+    display: grid;
+    gap: 3px;
+    font-size: var(--fs-micro);
+    color: var(--ink-2);
+  }
+
+  .sketch-legend li { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-2); }
+  .sketch-legend svg { width: 36px; height: 6px; color: var(--ink); }
+  .legend-limit svg { color: var(--red); }
+
+  .readout {
+    position: absolute;
+    right: var(--s-4);
+    bottom: var(--s-4);
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    border: 1px solid var(--ink);
+    background: var(--card);
+  }
+
+  .readout div { padding: 4px 10px; border-right: 1px solid var(--ink); }
+  .readout div:last-child { border-right: none; }
+
+  .readout dt {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .readout dd {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    min-width: 7ch;
+  }
+
+  .sketch:has(:global(.no-webgl)) .readout, .sketch:global(.no-webgl) .readout { display: none; }
+
+  /* ── Test points: the card's table, doubling as navigation ─ */
+  .tp-table ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1.5px solid var(--rule);
+  }
+
+  .tp-table li + li { border-left: 1px solid var(--rule); }
+
+  .tp-table a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'no box' 'name name' 'desc desc';
+    align-items: center;
+    gap: 2px var(--s-3);
+    height: 100%;
+    padding: var(--s-3) var(--s-4) var(--s-4);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color var(--t-fast) var(--ease-out);
+  }
+
+  .tp-table a:hover { background: var(--card-tint); }
+
+  .tp-no {
+    grid-area: no;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
+  }
+
+  .tp-box {
+    grid-area: box;
+    justify-self: end;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .tp-box svg {
+    width: 22px;
+    height: 22px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transform: translate(2px, -3px);
+    transition: stroke-dashoffset 600ms var(--ease-out);
+  }
+
+  .tp-table a:global(.is-done) .tp-box svg { stroke-dashoffset: 0; }
+
+  .tp-name {
+    grid-area: name;
+    margin-top: var(--s-2);
+    font-size: 1.05rem;
+    font-weight: 750;
+    font-stretch: 85%;
+    line-height: 1.15;
+  }
+
+  .tp-desc {
+    grid-area: desc;
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+  }
+
+  /* ── Responsive ───────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .hero-head { grid-template-columns: auto 1fr 1.4fr; }
+    .hide-sm { display: none !important; }
+  }
+
+  @media (max-width: 860px) {
+    .hero-card { min-height: 0; }
+    .hero-copy { grid-area: auto; max-width: none; pointer-events: auto; padding-bottom: var(--s-3); }
+    .hero-objective { background: none; }
+    .sketch {
+      grid-area: auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-soft);
     }
+    .sketch-stage { position: relative; inset: auto; order: 2; aspect-ratio: 1 / 1; }
+    .sketch-caption {
+      position: static;
+      order: 1;
+      padding: var(--s-3) var(--s-4) 0;
+      justify-items: start;
+      text-align: left;
+    }
+    .sketch-legend { grid-template-columns: repeat(2, auto); column-gap: var(--s-4); }
+    .sketch-legend li { justify-content: flex-start; flex-direction: row-reverse; }
+    .readout {
+      position: static;
+      order: 3;
+      margin: 0 var(--s-3) var(--s-3);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .readout div { padding: 4px 6px; }
+    .readout dd { min-width: 0; font-size: 10.5px; }
+    .tp-table ol { grid-template-columns: 1fr; }
+    .tp-table li + li { border-left: none; border-top: 1px solid var(--rule); }
+    .tp-table a {
+      grid-template-columns: 3.2rem 1fr auto;
+      grid-template-areas: 'no name box' 'no desc box';
+      padding: var(--s-3) var(--s-4);
+    }
+    .tp-name { margin-top: 0; }
   }
 
   @media (max-width: 480px) {
-    .hero-heading {
-      font-size: 3rem;
-    }
-
-    .hero-actions {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    .hero-head { grid-template-columns: auto 1fr; }
+    .hero-head > :nth-child(4) { display: none; }
   }
 </style>

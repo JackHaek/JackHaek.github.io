@@ -33,7 +33,7 @@ Sim-to-flight specialist. Jack is a Modeling and Simulation Engineer working on 
 - Contact form via EmailJS in `ContactModal.astro`, available on every page.
 - Project and blog listings filter by fixed category enums enforced in `src/content.config.ts`.
 - **Defense work is described only at a public, high level.** No program names, systems, or details beyond what is currently published (Radiance Technologies, Wright-Patterson AFB, AFRL, LVC/M&S). Future copy, imagery, and project pages must not invent or expand on program specifics.
-- Open decisions (not confirmed as binding): whether light mode stays first-class alongside the dark default, and whether the `CODE_NAME` heading voice (MISSION_REPORTS, FIELD_NOTES, JACK_HAEK) is kept.
+- Decided (Dec 2026 redesign): the site ships a single theme (light mode retired), the `CODE_NAME` heading voice is retired in the UI (collection titles display in plain form), and the tech-logo carousel is removed.
 
 ## Brand Commitments
 

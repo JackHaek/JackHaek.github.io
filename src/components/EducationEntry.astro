@@ -1,4 +1,5 @@
 ---
+/** One qualification (About page). Data from the `education` collection. */
 interface Props {
   institution: string;
   degree:      string;
@@ -6,48 +7,52 @@ interface Props {
   details?:    string[];
 }
 
-const { institution, degree, year, details } = Astro.props;
+const { institution, degree, year, details = [] } = Astro.props;
 ---
 
-<div class="edu-entry">
-  <p class="edu-degree">{degree}</p>
-  <p class="edu-school"><strong>{institution}</strong> — {year}</p>
-  {details?.map(d => <p class="edu-detail">{d}</p>)}
-</div>
+<li class="qual">
+  <span class="qual-year">{year}</span>
+  <h3 class="qual-degree">{degree}</h3>
+  <p class="qual-inst">{institution}</p>
+  {details.length > 0 && (
+    <ul class="qual-details">{details.map((d) => <li>{d}</li>)}</ul>
+  )}
+</li>
 
 <style>
-  .edu-entry {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  .qual {
+    display: grid;
+    gap: 2px;
+    padding: var(--s-5);
+    border-right: 1px solid var(--rule);
   }
 
-  .edu-degree {
-    font-family: var(--font-display);
-    font-size: var(--title-lg);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--on-surface);
-    line-height: 1.3;
+  .qual:last-child { border-right: none; }
+
+  .qual-year { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink-3); }
+
+  .qual-degree {
+    margin-top: var(--s-2);
+    font-size: 1.35rem;
+    font-weight: 850;
+    font-stretch: 80%;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  .edu-school {
-    font-family: var(--font-body);
-    font-size: var(--body-lg);
-    color: var(--text-secondary);
-    line-height: 24px;
+  .qual-inst { font-weight: 600; color: var(--ink-2); }
+
+  .qual-details {
+    margin-top: var(--s-3);
+    padding-left: 1.1em;
+    list-style: square;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
   }
 
-  .edu-school strong {
-    color: var(--on-surface);
-    font-weight: 400;
-  }
-
-  .edu-detail {
-    font-family: var(--font-body);
-    font-size: var(--body-md);
-    color: var(--text-muted);
-    line-height: 20px;
+  @media (max-width: 760px) {
+    .qual { border-right: none; border-bottom: 1px solid var(--rule); }
+    .qual:last-child { border-bottom: none; }
   }
 </style>

@@ -1,0 +1,92 @@
+---
+---
+
+<section class="debrief page" id="debrief" aria-labelledby="debrief-title">
+  <article class="card card--yellow debrief-card" data-reveal>
+    <div class="card-head">
+      <div><span class="cell-label">Card</span><span class="cell-value">04 / 04</span></div>
+      <div><span class="cell-label">Section</span><span class="cell-value">Debrief</span></div>
+    </div>
+    <div class="debrief-body">
+      <h2 id="debrief-title" class="debrief-title">Debrief</h2>
+      <p class="debrief-text">
+        Hiring for modeling and simulation, LVC, or test infrastructure work?
+        The CV has the full record. A message reaches me directly.
+      </p>
+      <div class="debrief-actions">
+        <a href="/JackHaekCV.pdf" download class="btn btn--solid">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          Download CV
+        </a>
+        <button type="button" class="btn" data-open-contact>Send a message</button>
+      </div>
+      <ul class="debrief-links">
+        <li><a href="https://www.linkedin.com/in/jackhaek" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/JackHaek" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<style>
+  .debrief { padding-top: var(--s-9); }
+
+  .debrief-card { rotate: 0.4deg; }
+  .debrief-card > .card-head { grid-template-columns: auto 1fr; grid-auto-flow: row; }
+
+  .debrief-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'title text' 'title actions' 'title links';
+    gap: var(--s-4) var(--s-7);
+    padding: var(--s-7) var(--s-5);
+  }
+
+  .debrief-title {
+    grid-area: title;
+    font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    font-weight: 900;
+    font-stretch: 68%;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    align-self: end;
+  }
+
+  .debrief-text {
+    grid-area: text;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 34ch;
+  }
+
+  .debrief-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .debrief-actions .btn--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--card-yellow); }
+  .debrief-actions .btn:not(.btn--solid):hover { color: var(--card-yellow); }
+
+  .debrief-links { grid-area: links; display: flex; gap: var(--s-5); list-style: none; }
+
+  .debrief-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-underline-offset: 4px;
+  }
+
+  .debrief-links a:hover { text-decoration-thickness: 2px; }
+
+  @media (max-width: 760px) {
+    .debrief-body {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'title' 'text' 'actions' 'links';
+      padding: var(--s-5) var(--s-4);
+    }
+  }
+</style>
