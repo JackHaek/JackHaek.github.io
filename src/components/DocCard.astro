@@ -133,13 +133,16 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
 
   .doc-head > *:last-child { min-width: 0; }
 
+  /* The title block is centred on the card, like the cover of a report. */
   .doc-header {
-    padding: clamp(var(--s-5), 4vw, var(--s-7)) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-5);
+    padding: clamp(var(--s-6), 5vw, var(--s-8)) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-6);
     display: grid;
+    justify-items: center;
     gap: var(--s-4);
+    text-align: center;
   }
 
-  .doc-title-row { display: flex; align-items: flex-start; gap: var(--s-5); justify-content: space-between; }
+  .doc-title-row { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
 
   .doc-title {
     font-size: var(--fs-h1);
@@ -151,12 +154,16 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
     color: var(--ink);
     text-wrap: balance;
     max-width: 20ch;
+    margin-inline: auto;
   }
 
   .doc-stamp { margin-top: var(--s-2); font-size: var(--fs-small); }
 
+  .doc-header .equip { justify-content: center; }
+
   .doc-objective {
     max-width: 62ch;
+    text-wrap: pretty;
     font-size: var(--fs-lead);
     line-height: 1.55;
     color: var(--ink);
@@ -183,8 +190,11 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
 
   .doc-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
+  /* One reading column, centred in the card so neither gutter runs ragged.
+     Paragraphs stay left-aligned inside it; rules and figures span the column. */
   .doc-body {
-    padding: var(--s-7) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-8);
+    --gut: clamp(var(--s-4), 4vw, var(--s-7));
+    padding: var(--s-7) max(var(--gut), calc((100% - 68ch) / 2)) var(--s-8);
   }
 
   .doc-next {
@@ -217,6 +227,5 @@ const { slug, title, description, tags, cells, stamp, image, imageAlt, back, nex
     .doc-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .doc-head > * { border-bottom: 1px solid var(--rule); }
     .doc-head > *:nth-child(2n) { border-right: none; }
-    .doc-title-row { flex-direction: column; gap: var(--s-3); }
   }
 </style>
