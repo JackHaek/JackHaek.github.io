@@ -46,7 +46,7 @@ src/
 ├── lib/
 │   └── format.ts            # displayTitle(), dates, report numbers
 ├── scripts/
-│   ├── maneuver.ts          # three.js maneuver sketch (home hero)
+│   ├── maneuver.ts          # three.js maneuver sketch (scroll-driven sortie on the home page)
 │   └── tilt.ts              # pointer tilt for [data-tilt] cards
 └── styles/
     └── global.css           # Design system tokens and global utilities

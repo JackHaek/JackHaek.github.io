@@ -184,6 +184,7 @@ button { font: inherit; color: inherit; }
 }
 
 .card--yellow { background: var(--card-yellow); }
+.card--yellow .cell-label { color: var(--ink-2); }
 
 /* Printed header block: a grid of labelled cells */
 .card-head {
