@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T08:13:41.575239+00:00",
+  "title": "Design System: jackhaek.dev",
+  "extensions": {
+    "colorMeta": {
+      "sage": {
+        "role": "neutral",
+        "displayName": "Flight-Suit Sage",
+        "canonical": "#8b9072",
+        "tonalRamp": [
+          "#282924",
+          "#43453a",
+          "#626553",
+          "#84896c",
+          "#a0a48e",
+          "#bcbeb1",
+          "#d8d9d3",
+          "#f3f3f2"
+        ]
+      },
+      "sage-deep": {
+        "role": "neutral",
+        "displayName": "Sage Deep",
+        "canonical": "#6d7257",
+        "tonalRamp": [
+          "#282923",
+          "#44463a",
+          "#626652",
+          "#858a6a",
+          "#a1a58d",
+          "#bcbfb1",
+          "#d8d9d3",
+          "#f3f3f1"
+        ]
+      },
+      "sage-shade": {
+        "role": "neutral",
+        "displayName": "Sage Shade",
+        "canonical": "#565b44",
+        "tonalRamp": [
+          "#282923",
+          "#434639",
+          "#626751",
+          "#848c69",
+          "#a0a68c",
+          "#bcbfb0",
+          "#d8dad3",
+          "#f3f3f1"
+        ]
+      },
+      "sage-ink": {
+        "role": "neutral",
+        "displayName": "Sage Ink",
+        "canonical": "#1b1e14",
+        "tonalRamp": [
+          "#282b22",
+          "#434937",
+          "#626b4d",
+          "#849263",
+          "#a0ab87",
+          "#bcc2ad",
+          "#d8dbd1",
+          "#f3f3f1"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#fcfcf9",
+        "tonalRamp": [
+          "#2e2e1f",
+          "#4f4f31",
+          "#757542",
+          "#a2a253",
+          "#b7b77b",
+          "#c9c9a6",
+          "#dedece",
+          "#f4f4f0"
+        ]
+      },
+      "card-tint": {
+        "role": "neutral",
+        "displayName": "Card Tint",
+        "canonical": "#f1f2ec",
+        "tonalRamp": [
+          "#292a22",
+          "#454837",
+          "#656a4d",
+          "#899164",
+          "#a4aa88",
+          "#bec1ae",
+          "#d9dbd2",
+          "#f3f3f1"
+        ]
+      },
+      "card-yellow": {
+        "role": "tertiary",
+        "displayName": "Debrief Yellow",
+        "canonical": "#f3d64e",
+        "tonalRamp": [
+          "#3a3313",
+          "#675919",
+          "#9e8719",
+          "#e3be12",
+          "#e7cc4b",
+          "#e5d58a",
+          "#ebe4c1",
+          "#f7f6ed"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Test-Card Ink",
+        "canonical": "#15171a",
+        "tonalRamp": [
+          "#242629",
+          "#3b3f44",
+          "#545a64",
+          "#6e7887",
+          "#8f97a3",
+          "#b2b6bd",
+          "#d4d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#474b45",
+        "tonalRamp": [
+          "#262725",
+          "#3f423e",
+          "#5b5f59",
+          "#797f75",
+          "#989d95",
+          "#b7bab5",
+          "#d6d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#6a6e67",
+        "tonalRamp": [
+          "#262726",
+          "#40413e",
+          "#5b5e59",
+          "#7a7e76",
+          "#999c96",
+          "#b7b9b6",
+          "#d6d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#c9ccc3",
+        "tonalRamp": [
+          "#272824",
+          "#41433c",
+          "#5e6256",
+          "#7e8471",
+          "#9ba092",
+          "#b9bcb3",
+          "#d7d8d4",
+          "#f2f3f2"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Range Red",
+        "canonical": "#c3261c",
+        "tonalRamp": [
+          "#371816",
+          "#61221e",
+          "#952923",
+          "#d42c21",
+          "#dc5e56",
+          "#df9590",
+          "#e8c6c4",
+          "#f7eeee"
+        ]
+      },
+      "red-deep": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "canonical": "#8e1a12",
+        "tonalRamp": [
+          "#371715",
+          "#62221d",
+          "#972821",
+          "#d72a1e",
+          "#df5c53",
+          "#e0948f",
+          "#e9c6c3",
+          "#f7eeee"
+        ]
+      },
+      "metal-hi": {
+        "role": "neutral",
+        "displayName": "Clip Aluminium Highlight",
+        "canonical": "#e4e6e3",
+        "tonalRamp": [
+          "#262825",
+          "#3f423d",
+          "#5a6057",
+          "#788174",
+          "#979e94",
+          "#b7bbb5",
+          "#d6d8d5",
+          "#f2f3f2"
+        ]
+      },
+      "metal": {
+        "role": "neutral",
+        "displayName": "Clip Aluminium",
+        "canonical": "#b9bdb8",
+        "tonalRamp": [
+          "#262725",
+          "#3f413e",
+          "#5a5f59",
+          "#787f76",
+          "#979c96",
+          "#b6bab6",
+          "#d6d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "metal-lo": {
+        "role": "neutral",
+        "displayName": "Clip Aluminium Edge",
+        "canonical": "#8f948e",
+        "tonalRamp": [
+          "#262726",
+          "#3f413f",
+          "#5a5e5a",
+          "#787e77",
+          "#979b97",
+          "#b7b9b6",
+          "#d6d7d6",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the home and crew cards; uppercase, Archivo at 72% width."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Writeup titles on detail cards and the equipment card heading."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Ground headings printed on the sage, prose h2, modal title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Report-card titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Lead copy, e.g. the debrief text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; prose at line-height 1.72 and 68ch measure."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels, uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cell labels, rule heads, tabs, nav, field labels; uppercase, tracked."
+      },
+      "data": {
+        "displayName": "Data (B612 Mono)",
+        "purpose": "Measured values, IDs, dates and times only (.cell-value--data, stat/perf values, readouts, code)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 1px rgba(27, 30, 20, 0.22), 0 6px 10px -4px rgba(27, 30, 20, 0.28), 0 22px 40px -18px rgba(27, 30, 20, 0.45)",
+        "purpose": "Every card at rest: paper on fabric."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "0 2px 2px rgba(27, 30, 20, 0.2), 0 14px 22px -8px rgba(27, 30, 20, 0.32), 0 40px 60px -26px rgba(27, 30, 20, 0.5)",
+        "purpose": "Report card on hover, with a 6px lift."
+      },
+      {
+        "name": "shadow-clip",
+        "value": "0 2px 2px rgba(27,30,20,0.2), 0 10px 18px -10px rgba(27,30,20,0.4)",
+        "purpose": "The aluminium nav clip."
+      },
+      {
+        "name": "shadow-photo",
+        "value": "0 6px 12px -8px rgba(27, 30, 20, 0.5)",
+        "purpose": "Photos matted on a card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for reveals, lifts, ticks and state transitions."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Symmetric moves."
+      },
+      {
+        "name": "t-fast",
+        "value": "160ms",
+        "purpose": "Button, tab and link colour/transform changes."
+      },
+      {
+        "name": "t-base",
+        "value": "320ms",
+        "purpose": "Card lift and tilt, nav rule, arrow nudges."
+      },
+      {
+        "name": "t-slow",
+        "value": "700ms",
+        "purpose": "Scroll reveal (rise 18px and fade)."
+      },
+      {
+        "name": "tick",
+        "value": "600ms stroke-dashoffset",
+        "purpose": "Test-point check mark drawing in."
+      },
+      {
+        "name": "deal",
+        "value": "animation-timeline: view(); animation-range: entry 5% cover 38%",
+        "purpose": "Scroll-driven deal of report cards off the stack."
+      },
+      {
+        "name": "read-progress",
+        "value": "animation-timeline: scroll(root)",
+        "purpose": "3px red reading-progress rule on writeups."
+      },
+      {
+        "name": "tilt",
+        "value": "rotateY up to 5deg, rotateX up to 4deg, perspective 1100px",
+        "purpose": "Report cards lean toward a fine pointer."
+      },
+      {
+        "name": "maneuver-camera",
+        "value": "elevation 24deg to 76deg, smoothstep over 0.9x hero height",
+        "purpose": "WebGL sketch camera swings from oblique to plan view with scroll."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Reveals shown, deal and tilt off, transitions collapse to 0.01ms, maneuver sketch holds a still frame."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "timeline",
+        "value": "560px"
+      },
+      {
+        "name": "clip",
+        "value": "640px"
+      },
+      {
+        "name": "debrief",
+        "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "lg",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action (Download CV): ink fill, card-stock text, square-cut.",
+      "html": "<button class=\"ds-btn ds-btn--solid\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0l-5-5m5 5l5-5M5 20h14\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"/></svg>Download CV</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:0.5rem; min-height:46px; padding:0 1.5rem; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); font-size:0.9375rem; font-weight:700; font-stretch:88%; letter-spacing:0.06em; text-transform:uppercase; border:1.5px solid var(--ink,#15171a); border-radius:2px; cursor:pointer; background:transparent; color:var(--ink,#15171a); transition:background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn--solid { background:var(--ink,#15171a); color:var(--card,#fcfcf9); } .ds-btn--solid:hover { background:var(--sage-shade,#565b44); border-color:var(--sage-shade,#565b44); } .ds-btn:active { transform:translateY(1px); } .ds-btn:focus-visible { outline:2px solid var(--red,#c3261c); outline-offset:3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary action (Send a message): ink outline, inverts on hover.",
+      "html": "<button class=\"ds-btn-o\">Send a message</button>",
+      "css": ".ds-btn-o { display:inline-flex; align-items:center; min-height:46px; padding:0 1.5rem; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); font-size:0.9375rem; font-weight:700; font-stretch:88%; letter-spacing:0.06em; text-transform:uppercase; border:1.5px solid var(--ink,#15171a); border-radius:2px; cursor:pointer; background:var(--card,#fcfcf9); color:var(--ink,#15171a); transition:background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-o:hover { background:var(--ink,#15171a); color:var(--card,#fcfcf9); } .ds-btn-o:active { transform:translateY(1px); } .ds-btn-o:focus-visible { outline:2px solid var(--red,#c3261c); outline-offset:3px; }"
+    },
+    {
+      "name": "Test Report Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card stock with a printed header block of labelled cells, a condensed title, a stamp and an equipment list; lifts on hover.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-card\"><div class=\"ds-head\"><div><span class=\"ds-lbl\">Report</span><span class=\"ds-val ds-data\">TR-4F2</span></div><div><span class=\"ds-lbl\">Date</span><span class=\"ds-val ds-data\">Jun 2025</span></div><div><span class=\"ds-lbl\">Category</span><span class=\"ds-val\">Signal processing</span></div></div><div class=\"ds-body\"><div class=\"ds-row\"><h3 class=\"ds-title\">FFT from scratch</h3><span class=\"ds-stamp\">Completed</span></div><p class=\"ds-desc\">A radix-2 FFT written without libraries, verified against a reference.</p><ul class=\"ds-equip\"><li>C++</li><li>DSP</li><li>Python</li></ul></div></article></div>",
+      "css": ".ds-ground { background:var(--sage,#8b9072); padding:2rem; } .ds-card { max-width:420px; background:var(--card,#fcfcf9); color:var(--ink,#15171a); border-radius:2px; rotate:-0.5deg; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); box-shadow:0 1px 1px rgba(27,30,20,0.22), 0 6px 10px -4px rgba(27,30,20,0.28), 0 22px 40px -18px rgba(27,30,20,0.45); transition:transform 320ms cubic-bezier(0.16,1,0.3,1), box-shadow 320ms cubic-bezier(0.16,1,0.3,1); } .ds-card:hover { transform:translateY(-6px); box-shadow:0 2px 2px rgba(27,30,20,0.2), 0 14px 22px -8px rgba(27,30,20,0.32), 0 40px 60px -26px rgba(27,30,20,0.5); } .ds-head { display:grid; grid-template-columns:auto auto 1fr; border-bottom:1.5px solid #15171a; } .ds-head > div { display:flex; flex-direction:column; gap:2px; padding:0.5rem 1rem; border-right:1px solid #15171a; } .ds-head > div:last-child { border-right:none; } .ds-lbl { font-size:0.6875rem; font-weight:600; font-stretch:90%; letter-spacing:0.08em; text-transform:uppercase; color:#6a6e67; } .ds-val { font-size:0.9375rem; font-weight:550; font-stretch:92%; } .ds-data { font-family: var(--font-mono, 'B612 Mono', ui-monospace, monospace); font-size:0.75rem; font-weight:400; font-variant-numeric:tabular-nums; } .ds-body { display:flex; flex-direction:column; gap:0.75rem; padding:1rem 1rem 1.5rem; } .ds-row { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; } .ds-title { margin:0; font-size:1.55rem; font-weight:850; font-stretch:76%; line-height:1.02; text-transform:uppercase; } .ds-stamp { margin-top:4px; padding:0.2em 0.6em 0.15em; border:2px solid currentColor; border-radius:3px; color:#474b45; font-size:0.75rem; font-weight:800; font-stretch:85%; letter-spacing:0.12em; text-transform:uppercase; transform:rotate(-4deg); mix-blend-mode:multiply; opacity:0.92; } .ds-desc { margin:0; font-size:0.9375rem; line-height:1.6; color:#474b45; } .ds-equip { display:flex; flex-wrap:wrap; gap:0 0.75rem; list-style:none; margin:0; padding:0; font-size:0.75rem; font-weight:550; font-stretch:92%; color:#474b45; } .ds-equip li::before { content:'\\25AA  '; color:#6a6e67; }"
+    },
+    {
+      "name": "Debrief Card",
+      "kind": "card",
+      "refersTo": "card-yellow",
+      "description": "The single yellow card: debrief, CV and contact.",
+      "html": "<article class=\"ds-yc\"><h2 class=\"ds-yt\">Debrief</h2><p class=\"ds-yp\">The CV has the full record. A message reaches me directly.</p><button class=\"ds-yb\">Download CV</button></article>",
+      "css": ".ds-yc { max-width:560px; padding:2rem 1.5rem; background:var(--card-yellow,#f3d64e); color:#15171a; border-radius:2px; rotate:0.4deg; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); box-shadow:0 1px 1px rgba(27,30,20,0.22), 0 6px 10px -4px rgba(27,30,20,0.28), 0 22px 40px -18px rgba(27,30,20,0.45); } .ds-yt { margin:0; font-size:4rem; font-weight:900; font-stretch:68%; line-height:0.82; letter-spacing:-0.02em; text-transform:uppercase; } .ds-yp { font-size:1.2rem; line-height:1.5; max-width:34ch; } .ds-yb { min-height:46px; padding:0 1.5rem; border:1.5px solid #15171a; border-radius:2px; background:#15171a; color:#fcfcf9; font:inherit; font-size:0.9375rem; font-weight:700; font-stretch:88%; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; } .ds-yb:hover { color:#f3d64e; } .ds-yb:focus-visible { outline:2px solid #c3261c; outline-offset:3px; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Rubber stamp for status: red for live status, ink for settled.",
+      "html": "<span class=\"ds-st\">Active</span> <span class=\"ds-st ds-st--ink\">Completed</span>",
+      "css": ".ds-st { display:inline-flex; padding:0.2em 0.6em 0.15em; border:2px solid currentColor; border-radius:3px; color:var(--red,#c3261c); font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); font-size:0.75rem; font-weight:800; font-stretch:85%; letter-spacing:0.12em; text-transform:uppercase; line-height:1.2; transform:rotate(-4deg); mix-blend-mode:multiply; opacity:0.92; margin:0.5rem; } .ds-st--ink { color:#474b45; }"
+    },
+    {
+      "name": "Index Tabs",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Filter tabs on the ground; selected tab becomes card stock.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">All</button><button class=\"ds-tab\" aria-pressed=\"false\">Simulation</button><button class=\"ds-tab\" aria-pressed=\"false\">Web</button></div>",
+      "css": ".ds-tabs { display:flex; gap:0.25rem; background:#8b9072; padding:1rem 1rem 0; } .ds-tab { min-height:40px; padding:0 1rem; border:none; border-radius:3px 3px 0 0; background:var(--sage-deep,#6d7257); color:#fcfcf9; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); font-size:0.75rem; font-weight:700; font-stretch:85%; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transform:translateY(4px); transition:transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-tab:hover { transform:translateY(0); } .ds-tab[aria-pressed='true'] { background:#fcfcf9; color:#15171a; transform:translateY(0); } .ds-tab:focus-visible { outline:2px solid #c3261c; outline-offset:3px; }"
+    },
+    {
+      "name": "Kneeboard Clip Nav",
+      "kind": "nav",
+      "refersTo": "clip-bar",
+      "description": "Sticky brushed-aluminium clip holding the brand and nav; red rule marks the current page.",
+      "html": "<header class=\"ds-clip\"><span class=\"ds-rivet\"></span><a class=\"ds-brand\" href=\"#\">Jack Haek <small>M&amp;S Engineer</small></a><nav><a class=\"ds-nl\" href=\"#\" aria-current=\"page\">Projects</a><a class=\"ds-nl\" href=\"#\">About</a><a class=\"ds-nl\" href=\"#\">Blog</a></nav><span class=\"ds-rivet\"></span></header>",
+      "css": ".ds-clip { display:flex; align-items:center; gap:1rem; min-height:58px; padding:0 1rem; background:var(--metal,#b9bdb8); border-bottom:1px solid #8f948e; border-radius:0 0 6px 6px; color:#15171a; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); box-shadow:0 2px 2px rgba(27,30,20,0.2), 0 10px 18px -10px rgba(27,30,20,0.4); } .ds-rivet { width:8px; height:8px; border-radius:50%; border:1.5px solid #8f948e; } .ds-brand { display:flex; align-items:baseline; gap:0.75rem; text-decoration:none; color:inherit; font-size:1.15rem; font-weight:850; font-stretch:75%; text-transform:uppercase; } .ds-brand small { font-size:0.6875rem; font-weight:600; font-stretch:90%; letter-spacing:0.08em; } .ds-clip nav { margin-left:auto; display:flex; gap:0.25rem; } .ds-nl { position:relative; display:inline-flex; align-items:center; min-height:44px; padding:0 0.75rem; text-decoration:none; font-size:0.75rem; font-weight:700; font-stretch:88%; letter-spacing:0.1em; text-transform:uppercase; color:#2a2d28; } .ds-nl::after { content:''; position:absolute; left:0.75rem; right:0.75rem; bottom:10px; height:2px; background:#c3261c; transform:scaleX(0); transform-origin:left; transition:transform 320ms cubic-bezier(0.16,1,0.3,1); } .ds-nl:hover::after { transform:scaleX(0.5); } .ds-nl[aria-current='page'] { color:#15171a; } .ds-nl[aria-current='page']::after { transform:scaleX(1); } .ds-nl:focus-visible { outline:2px solid #c3261c; outline-offset:3px; }"
+    },
+    {
+      "name": "Write-in Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field: a write-in line on card stock; red rule on focus.",
+      "html": "<div class=\"ds-ff\"><label for=\"ds-n\">Name</label><input id=\"ds-n\" placeholder=\"\"></div>",
+      "css": ".ds-ff { display:flex; flex-direction:column; gap:4px; max-width:360px; padding:1rem; background:#fcfcf9; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-ff label { font-size:0.6875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#15171a; } .ds-ff input { font:inherit; font-size:1.0625rem; color:#15171a; background:rgba(255,255,255,0.55); border:none; border-bottom:1.5px solid #15171a; border-radius:0; padding:0.5rem; caret-color:#c3261c; } .ds-ff input:focus { outline:none; background:#fcfcf9; border-bottom-color:#c3261c; box-shadow:0 1.5px 0 #c3261c; }"
+    },
+    {
+      "name": "Test Point",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Numbered test point with a checkbox; a red check draws in when its section is reached.",
+      "html": "<a class=\"ds-tp is-done\" href=\"#\"><span class=\"ds-tpn\">TP-1</span><span class=\"ds-tpb\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 11l4.5 4.5L17 4\"/></svg></span><span class=\"ds-tpname\">Test reports</span><span class=\"ds-tpd\">Project writeups</span></a>",
+      "css": ".ds-tp { display:grid; grid-template-columns:auto 1fr; grid-template-areas:'no box' 'name name' 'desc desc'; gap:2px 0.75rem; max-width:220px; padding:0.75rem 1rem 1rem; background:#fcfcf9; color:#15171a; text-decoration:none; border-top:1.5px solid #15171a; font-family: var(--font-sans, 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-tp:hover { background:#f1f2ec; } .ds-tpn { grid-area:no; font-family: var(--font-mono, 'B612 Mono', ui-monospace, monospace); font-size:0.6875rem; color:#6a6e67; } .ds-tpb { grid-area:box; justify-self:end; width:20px; height:20px; border:1.5px solid #15171a; display:grid; place-items:center; } .ds-tpb svg { width:22px; height:22px; overflow:visible; fill:none; stroke:#c3261c; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:24; stroke-dashoffset:24; transform:translate(2px,-3px); transition:stroke-dashoffset 600ms cubic-bezier(0.16,1,0.3,1); } .ds-tp.is-done .ds-tpb svg, .ds-tp:hover .ds-tpb svg { stroke-dashoffset:0; } .ds-tpname { grid-area:name; margin-top:0.5rem; font-size:1.05rem; font-weight:750; font-stretch:85%; } .ds-tpd { grid-area:desc; font-size:0.9375rem; color:#6a6e67; } .ds-tp:focus-visible { outline:2px solid #c3261c; outline-offset:3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kneeboard Stack",
+    "overview": "**Creative North Star: \"The Kneeboard Stack\"**\n\nEvery page is a flight test card clipped to a pilot's kneeboard. The ground is sage flight-suit twill, and it stays visible: it carries 30 to 60 percent of every viewport, with section headings printed straight onto it. On top sit white bond cards printed in black ink: a header block of labelled cells, ruled section bands, numbered test points, checkboxes, a revision cell. A brushed-aluminium clip across the top of the viewport holds the navigation. The site reads as paperwork from a test range, not as a developer portfolio.\n\nThe density is that of a real test card: compact labelled cells, hairline and 1.5px rules, uppercase condensed grotesk for structure, generous reading measure for prose. Colour is rationed. Black ink does nearly everything; red ink is the pen and the rubber stamp (limits, stamps, check marks, the current-state rule, form errors); one card in the stack is yellow, the debrief. Motion is physical paper behaviour: cards deal off the stack, lean toward the pointer, lift on hover; the home card's WebGL maneuver sketch swings from an oblique view to plan view as you scroll.\n\nThe retired dark, cyan-accented \"Kinetic Blueprint\" world (described in the obsolete `src/kinetic_logic.md`) is the anti-reference: no dark ground, no neon accent, no glow, no split hero with a row of equal cards.",
+    "keyCharacteristics": [
+      "Sage twill ground, white card stock, black ink; red only as pen and stamp; one yellow card.",
+      "One text family, Archivo, driven along its width axis; B612 Mono only for measured values, IDs, dates and times.",
+      "Every card opens with a printed header block of labelled cells.",
+      "Paper-on-fabric shadows and slight rotations; nothing glows.",
+      "Motion is paper physics: deal, tilt, lift, tick."
+    ],
+    "rules": [
+      {
+        "name": "The Red Pen Rule",
+        "body": "Red marks what a pilot would mark with a red pen or a stamp: a limit, a stamp, a tick, the current state, an error. It never fills a surface, never decorates a heading, never becomes a brand accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yellow Card Rule",
+        "body": "Exactly one card in the stack is yellow, and it is the debrief: CV and contact. A second yellow surface dilutes the only call to action that has its own colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ground Shows Rule",
+        "body": "Sage twill stays visible around and between cards on every page; cards never tile edge to edge into a white page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Mono Rule",
+        "body": "B612 Mono is reserved for values read off an instrument: measured numbers, IDs, dates and times (`.cell-value--data`, stat and perf values, readouts, code). Names, roles, categories and prose are never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "A heading never gets an eyebrow, kicker or overline above it. Context lives in the card's header block cells or in a count on the heading's own baseline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Title Rule",
+        "body": "Collection titles authored in `SNAKE_CASE` are displayed through `displayTitle()` as plain words (known acronyms such as FFT, LVC, GAN stay upper-case). The CODE_NAME voice is retired from the UI.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper On Fabric Rule",
+        "body": "Shadows are always tinted with sage ink (27,30,20), never neutral black, and always fall downward. Anything that is not a sheet of paper or the metal clip has no shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the sage twill ground visible around every card; print section headings directly on it in sage ink.",
+      "**Do** open every card with a header block of labelled cells, and put IDs, dates and revisions in the data face.",
+      "**Do** keep red to limits, stamps, check marks, the current-state rule, focus and form errors.",
+      "**Do** use Archivo's width axis for hierarchy: condensed and heavy for names and titles, normal width for reading.",
+      "**Do** pass collection titles through `displayTitle()` before display.",
+      "**Do** give every motion a reduced-motion state that shows the content at rest."
+    ],
+    "donts": [
+      "**Don't** put an eyebrow, kicker or overline above any heading.",
+      "**Don't** use B612 Mono for names, roles, categories, labels or prose.",
+      "**Don't** add a second yellow card or use yellow as a general accent.",
+      "**Don't** fill surfaces with red or use it to decorate headings.",
+      "**Don't** use glows, neutral-black shadows, rounded pills or a dark ground; the dark cyan \"Kinetic Blueprint\" look is retired.",
+      "**Don't** show `SNAKE_CASE` CODE_NAME titles in the UI."
+    ]
+  }
+}
